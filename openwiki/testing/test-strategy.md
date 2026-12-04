@@ -5,7 +5,7 @@ description: Unit and handler tests for Flaggo, the in-memory store in tests, an
 tags: [testing, unit-tests, handlers, eval]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-09T18:31:04.450Z
+    at: 2026-12-04T16:38:12.143Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -15,7 +15,7 @@ sources:
     resource: repo://internal/http/flags_test.go
   - id: openwiki-source-34807c38e67e1c45c91262c2
     resource: repo://internal/web/server_test.go
-generated: { by: "pi", at: "2026-11-09T18:31:04.450Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-04T16:38:12.143Z" }
 ---
 
 # Testing Strategy
@@ -23,32 +23,30 @@ generated: { by: "pi", at: "2026-11-09T18:31:04.450Z" }
 ## Responsibility
 
 Tests live next to code (`*_test.go`) and run with `STORE=memory` so no
-Postgres is needed. CI runs `go test -v ./...`.
+Postgres is needed. CI runs `go vet ./...` followed by `go test -v ./...`.
 
-## Test files
+## Test Files
 
-- `internal/eval/eval_test.go` — kill switch, disabled, 0/100 rollout, and
-  determinism of `Evaluate`.
-- `internal/http/flags_test.go` — CRUD, kill switch, rollout, and error paths
-  against the in-memory store.
-- `internal/web/server_test.go` — gateway `/healthz` and `/readyz` behavior.
+- `internal/eval/eval_test.go` — pure function tests for flag evaluation logic including kill switches, disabled states, rollout percentages (0%, 100%, and intermediate distribution), and determinism of `Evaluate`.
+- `internal/http/flags_test.go` — HTTP handler tests for flag CRUD operations, rollout updates, and error handling using a fake store implementation.
+- `internal/web/server_test.go` — end-to-end integration tests using in-process test servers (`httptest.Server`) with `store.NewMemory()`, verifying dashboard shell serving, static asset delivery, and API proxying through the gateway.
 
 ## Approach
 
-- Handler tests use `MemoryStore` (no DB), keeping tests fast and isolated.
-- `httptest` recorder / server for HTTP-level assertions.
-- Evaluation tests are pure function tests (no I/O).
-- Tests must pass with `go test ./...` and `go vet ./...`.
+- Handler and evaluation tests use in-memory stores and mock logger / stubs so they run without requiring an external PostgreSQL instance.
+- CI sets `STORE=memory` during unit test execution.
+- HTTP-level assertions utilize `httptest.NewRecorder` and `httptest.NewServer`.
+- All tests must pass cleanly under `go test ./...` and `go vet ./...`.
 
 ## Gaps
 
-- No integration tests against Postgres yet.
-- No end-to-end test of the polling client.
-- No load/soak tests.
+- No integration tests against real Postgres instances in regular CI.
+- No end-to-end test of the external polling client binary/package against a live control plane.
+- No load or soak tests.
 
 ## Related
 
-- `openwiki/api/control-plane-api.md`
-- `openwiki/evaluation/flag-evaluation.md`
-- `openwiki/storage/storage-layer.md`
-- `openwiki/build/ci-pipeline.md`
+- [Control Plane API](../api/control-plane-api.md)
+- [Flag Evaluation](../evaluation/flag-evaluation.md)
+- [Storage Layer](../storage/storage-layer.md)
+- [CI Pipeline](../build/ci-pipeline.md)

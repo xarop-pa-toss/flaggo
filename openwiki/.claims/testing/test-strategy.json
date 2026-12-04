@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:29e454930eb5a6520b0dbb6589c1d1a8025d5d805ad20fd5058b4bea265ad70c",
+  "pageVersion": "sha256:a89c03c205b3455f814d7a10298dbdc2b07775d9b4feeeafac847c80b2f4a124",
   "claims": [
     {
       "id": "claim_6304037033594049b22160d7281924d6",
-      "statement": "Handler and eval tests use the in-memory store so they run without Postgres; CI sets STORE=memory.",
+      "statement": "Handler and eval tests use the in-memory store so they run without Postgres; CI sets STORE=memory during unit test execution.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:1da07f6555fc3859d15a34b43b000b8cd41f5b1b0e0dc0386b2c57e4c076eedc"
+          "version": "repo-file-v1:sha256:9c7b5f5ec55c83ef490b2c6c9e570ae060d3f0c61885006637f96dfb37c4e33b"
         },
         {
           "resource": "repo://internal/http/flags_test.go",
@@ -37,6 +37,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2026-12-04T16:38:12.143Z"
   }
 }
