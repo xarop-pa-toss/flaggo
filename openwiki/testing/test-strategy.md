@@ -1,11 +1,11 @@
 ---
 type: testing-strategy
-title: Testing Strategy
-description: Unit and handler tests for Flaggo, the in-memory store in tests, and STORE=memory usage.
-tags: [testing, unit-tests, handlers, eval]
+title: Test Strategy
+description: Unit testing patterns, evaluation tests, HTTP handler tests with mock stores, script-based stack verification, and CI execution in Flaggo.
+tags: [testing, unit-tests, handlers, evaluation, ci, test-stack]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-09T18:31:04.450Z
+    at: 2026-12-12T01:07:23.791Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -15,40 +15,57 @@ sources:
     resource: repo://internal/http/flags_test.go
   - id: openwiki-source-34807c38e67e1c45c91262c2
     resource: repo://internal/web/server_test.go
-generated: { by: "pi", at: "2026-11-09T18:31:04.450Z" }
+  - id: openwiki-source-0c62e1057fbe1bfed0e85a31
+    resource: repo://test_stack.sh
+generated: { by: "openwiki/0.9.0", at: "2026-12-12T01:07:23.791Z" }
 ---
 
-# Testing Strategy
+# Test Strategy
 
-## Responsibility
+## Overview
 
-Tests live next to code (`*_test.go`) and run with `STORE=memory` so no
-Postgres is needed. CI runs `go test -v ./...`.
+Flaggo employs a multi-tiered testing strategy spanning pure unit tests for feature flag evaluation algorithms, isolated HTTP handler tests with fake/in-memory store implementations, web server endpoint checks, and automated script-based stack verification. CI execution ensures test hygiene via `go vet` and `go test` with in-memory storage configurations (`STORE=memory`).
 
-## Test files
+## Test Suite Structure
 
-- `internal/eval/eval_test.go` — kill switch, disabled, 0/100 rollout, and
-  determinism of `Evaluate`.
-- `internal/http/flags_test.go` — CRUD, kill switch, rollout, and error paths
-  against the in-memory store.
-- `internal/web/server_test.go` — gateway `/healthz` and `/readyz` behavior.
+Tests live alongside package code (`*_test.go`) across the Go modules:
 
-## Approach
+- **Evaluation Tests (`internal/eval/eval_test.go`)**: Validates pure deterministic evaluation logic, including kill switches, disabled flags, boundary rollout percentages (0% and 100%), hash determinism, and statistical rollout distributions.
+- **HTTP Handler Tests (`internal/http/flags_test.go`)**: Exercises CRUD operations, rollout updates, kill-switch triggers, and validation error paths using `httptest.NewRecorder` and an in-memory fake store (`fakeStore`).
+- **Web Gateway Tests (`internal/web/server_test.go`)**: Verifies health and readiness endpoint behavior (`/healthz`, `/readyz`).
 
-- Handler tests use `MemoryStore` (no DB), keeping tests fast and isolated.
-- `httptest` recorder / server for HTTP-level assertions.
-- Evaluation tests are pure function tests (no I/O).
-- Tests must pass with `go test ./...` and `go vet ./...`.
+## Execution Mechanisms
 
-## Gaps
+### Local Unit Testing
 
-- No integration tests against Postgres yet.
-- No end-to-end test of the polling client.
-- No load/soak tests.
+Developers run tests locally across the module with Go test tooling:
 
-## Related
+```bash
+go test -v ./...
+go vet ./...
+```
 
-- `openwiki/api/control-plane-api.md`
-- `openwiki/evaluation/flag-evaluation.md`
-- `openwiki/storage/storage-layer.md`
-- `openwiki/build/ci-pipeline.md`
+By setting environment variables like `STORE=memory`, tests and runtime components operate against transient memory stores without requiring an external PostgreSQL instance.
+
+### Script-Based Stack Verification (`test_stack.sh`)
+
+For end-to-end local validation of a running containerized or standalone Flaggo stack, `/test_stack.sh` executes an automated sequence of API calls against `http://127.0.0.1:8080`:
+
+1. **Health Check**: Queries `/healthz` to verify service availability.
+2. **Flag Creation**: Sends a `POST /api/flags` request to create a test feature flag (`dark-mode`).
+3. **Listing & Retrieval**: Queries `/api/flags` and `/api/flags/dark-mode`.
+4. **Kill-Switch Trigger**: Posts to `/api/flags/dark-mode/kill-switch` and verifies immediate operational state changes.
+5. **Cleanup**: Deletes the test flag via `DELETE /api/flags/dark-mode`.
+
+### CI Pipeline (`.github/workflows/ci.yml`)
+
+The GitHub Actions CI pipeline runs on pull requests and pushes to `main`:
+- **Setup**: Configures Go 1.27.2 with dependency caching.
+- **Linting**: Executes `go vet ./...`.
+- **Unit Testing**: Runs `go test -v ./...` with `STORE=memory`.
+- **Compilation**: Verifies binary build integrity for `cmd/flaggo`, `cmd/flaggo-web`, and `examples/client`.
+
+## Related Pages
+
+- [Request Flow](../architecture/request-flow.md)
+- [CI Pipeline](../build/ci-pipeline.md)

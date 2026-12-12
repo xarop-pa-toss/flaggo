@@ -1,3 +1,3 @@
 # Files
 
-- [Testing Strategy](test-strategy.md) - Unit and handler tests for Flaggo, the in-memory store in tests, and STORE=memory usage.
+- [Test Strategy](test-strategy.md) - Unit testing patterns, evaluation tests, HTTP handler tests with mock stores, script-based stack verification, and CI execution in Flaggo.

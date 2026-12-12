@@ -1,21 +1,7 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:29e454930eb5a6520b0dbb6589c1d1a8025d5d805ad20fd5058b4bea265ad70c",
+  "pageVersion": "sha256:ed4f231d117da97255ccb487db4c602099a10701239975b8d525ae8518cc3621",
   "claims": [
-    {
-      "id": "claim_6304037033594049b22160d7281924d6",
-      "statement": "Handler and eval tests use the in-memory store so they run without Postgres; CI sets STORE=memory.",
-      "evidence": [
-        {
-          "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:1da07f6555fc3859d15a34b43b000b8cd41f5b1b0e0dc0386b2c57e4c076eedc"
-        },
-        {
-          "resource": "repo://internal/http/flags_test.go",
-          "version": "repo-file-v1:sha256:4dbc641b3783527515b85573c4a2636b919e1a72ae884efe7eb2ef0dfe208e81"
-        }
-      ]
-    },
     {
       "id": "claim_243ef1bc0941446f99400261f293f8f6",
       "statement": "Test files live next to code: internal/eval/eval_test.go, internal/http/flags_test.go, internal/web/server_test.go.",
@@ -33,10 +19,60 @@
           "version": "repo-file-v1:sha256:a68a242df181b72f6b727976eac1ada933f83a185d834f9690f4a17902d61fce"
         }
       ]
+    },
+    {
+      "id": "claim_b73d853254f14023acc3ea0846522e7f",
+      "statement": "Evaluation tests in internal/eval/eval_test.go validate pure deterministic evaluation logic, kill switches, boundary rollout percentages, and statistical rollout distributions.",
+      "evidence": [
+        {
+          "resource": "repo://internal/eval/eval_test.go",
+          "version": "repo-file-v1:sha256:88a8dbd848a46344f87a49a07baeda3c560e8d783d268f4c12f64300a57fe6ae"
+        }
+      ]
+    },
+    {
+      "id": "claim_7fbce8ff3b7148ebbba57c399e9e9a85",
+      "statement": "HTTP handler tests use an in-memory fake store (fakeStore) and httptest to verify CRUD operations, rollout updates, kill switches, and validation error paths without requiring PostgreSQL.",
+      "evidence": [
+        {
+          "resource": "repo://internal/http/flags_test.go",
+          "version": "repo-file-v1:sha256:4dbc641b3783527515b85573c4a2636b919e1a72ae884efe7eb2ef0dfe208e81"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f132245ef45469baef7a13e6509d72f",
+      "statement": "Web gateway tests in internal/web/server_test.go verify health and readiness endpoints (/healthz and /readyz).",
+      "evidence": [
+        {
+          "resource": "repo://internal/web/server_test.go",
+          "version": "repo-file-v1:sha256:a68a242df181b72f6b727976eac1ada933f83a185d834f9690f4a17902d61fce"
+        }
+      ]
+    },
+    {
+      "id": "claim_5300dd8fdb414480b1afe0ea37b5a8fb",
+      "statement": "The script test_stack.sh provides an automated integration smoke test against a running Flaggo instance by exercising health checks, flag creation, listing, retrieval, kill switches, and cleanup.",
+      "evidence": [
+        {
+          "resource": "repo://test_stack.sh",
+          "version": "repo-file-v1:sha256:41c5f00935a21ab3656b3ac7d97d9799e0ad27b34f5fdc35188e7efe8f9c6782"
+        }
+      ]
+    },
+    {
+      "id": "claim_8963c73c788b4550b399c7527fb3cfd3",
+      "statement": "The CI pipeline runs go vet, executes go test with STORE=memory, and compiles all binaries (cmd/flaggo, cmd/flaggo-web, examples/client).",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:9c7b5f5ec55c83ef490b2c6c9e570ae060d3f0c61885006637f96dfb37c4e33b"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2026-12-12T01:07:23.791Z"
   }
 }
