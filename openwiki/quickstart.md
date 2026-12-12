@@ -1,11 +1,11 @@
 ---
 type: "Guide"
 title: "Quickstart Guide"
-description: "Quickstart guide and navigation entrypoint for developers exploring the Flaggo repository."
-tags: ["quickstart", "onboarding", "navigation", "development"]
+description: "Central onboarding guide and task-routing map for developers exploring Flaggo, covering local development, Docker Compose, and documentation navigation."
+tags: ["quickstart", "onboarding", "navigation", "development", "docker"]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T15:53:50.497Z
+    at: 2026-12-12T01:07:23.791Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -13,50 +13,54 @@ sources:
     resource: repo://go.mod
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-13T15:53:50.497Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-12T01:07:23.791Z" }
 ---
 
 # Quickstart Guide
 
 ## What is Flaggo?
 
-Flaggo is a small, self-hosted Feature Flag platform. It decouples **deployment** from **release**: a Control Plane exposes an API to create flags, set rollout percentages, and trigger instant kill switches. Client applications (the Data Plane) poll the API and evaluate flags in memory — so you can change behaviour without restarting or redeploying anything.
+Flaggo is a small, self-hosted feature flag platform that decouples **deployment** from **release**. A Control Plane exposes an API to create flags, configure rollout percentages, and trigger instant kill switches. Client applications (the Data Plane) poll the API and evaluate flags in memory—allowing you to change runtime behavior instantly without restarting or redeploying services.
 
-The repository contains three primary components:
-- **Backend API (`cmd/flaggo`)**: Flag CRUD, rollout percentages, and kill switches.
-- **Frontend (`cmd/flaggo-web`)**: Dashboard UI plus an `/api` proxy to the backend.
-- **Client (`examples/client`)**: Data Plane example that polls flags, evaluates them, and prints changes.
+The repository is organized around three core components and an in-memory/PostgreSQL storage layer:
+- **Backend API (`cmd/flaggo`)**: Provides feature flag CRUD operations, rollout percentages, kill switches, and health probes (`/healthz`, `/readyz`, `/metrics`).
+- **Frontend Dashboard (`cmd/flaggo-web`)**: Serves the user interface and acts as an `/api` proxy to the backend API.
+- **Client (`examples/client`)**: A reference Data Plane client that polls flag definitions, evaluates them locally, and logs runtime changes.
 
 ---
 
-## Navigation Map
+## Documentation Navigation Map
 
-Use the following documentation hierarchy to explore the OpenWiki knowledge base:
+Explore the Flaggo knowledge base across major architectural and operational domains:
 
 | Domain / Topic | Wiki Page | Description |
 |----------------|-----------|-------------|
 | **Architecture** | [Architecture Overview](architecture/overview.md) | High-level architectural overview of the system, components, and data flows. |
-| **Configuration** | [Environment Configuration](configuration/environment.md) | Comprehensive reference for environment variables and configuration settings across backend, frontend, and client. |
+| **Request Flow** | [Request and Data Flow](architecture/request-flow.md) | Trace representative end-to-end control and data flows across callers, state persistence, and client interaction. |
+| **Configuration** | [Environment Configuration](configuration/environment.md) | Comprehensive reference for environment variables and configuration settings. |
+| **Build & CI** | [CI Pipeline](build/ci-pipeline.md) | Document the automated build, test, and CI workflow. |
+| **Testing** | [Test Strategy](testing/test-strategy.md) | Detail testing patterns, test execution scripts, and verification strategies. |
 
 ---
 
-## Local Development & Running
+## Local Development Workflows
 
 No external database is required for local development because the backend supports an in-memory store (`STORE=memory`).
 
-### Option 1: Using the Non-Docker Script
+### Option 1: Using the Non-Docker Script (`start-non-docker.sh`)
 
-Build and start the backend, dashboard, and client in the background using the helper script:
+The helper script builds and starts the backend, dashboard, and client processes in the background:
 
 ```sh
 ./start-non-docker.sh          # builds + starts backend, dashboard, client in the background
-./start-non-docker.sh stop     # stops all three
+./start-non-docker.sh stop     # stops all background processes gracefully
 ```
-Logs are stored under `/tmp/opencode/`. Open the dashboard at **http://localhost:8090**.
+
+Logs are saved under `/tmp/opencode/`. Open the dashboard at **http://localhost:8090**.
 
 ### Option 2: Running in Three Terminals
 
-You can run each component in a separate terminal:
+You can run each component individually in separate terminals:
 
 **Terminal 1 — Backend API (port 8080):**
 ```sh
@@ -77,19 +81,19 @@ CONTROL_PLANE_URL=http://127.0.0.1:8080 go run ./examples/client
 
 ## Docker Compose Setup
 
-To run the complete containerized stack (including PostgreSQL persistence, backend, frontend dashboard, and client simulation):
+To run the complete containerized stack (PostgreSQL persistence, backend API, frontend dashboard, and client simulation):
 
 ```sh
 docker compose up --build
 ```
 
-The frontend dashboard is accessible on port `8080` of the host machine.
+The frontend dashboard is accessible on port `8080` of the host machine (with the backend and database securely isolated on the internal Docker network).
 
 ---
 
-## Building and Testing
+## Building, Vetting, and Testing
 
-To build binaries, run code vetting, and execute tests across the module:
+Run standard Go commands to build binaries, vet code, and execute tests across the module:
 
 ```sh
 go build ./...

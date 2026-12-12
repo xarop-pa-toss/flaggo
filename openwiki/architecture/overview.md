@@ -1,11 +1,11 @@
 ---
 type: architecture-overview
 title: Architecture Overview
-description: High-level system architecture of Flaggo, detailing its control plane backend, frontend API gateway, data-plane polling client, and pluggable persistence.
-tags: [architecture, overview, components, monorepo, control-plane, data-plane]
+description: High-level system architecture of the Flaggo feature flag platform, detailing the relationship between control plane backend, frontend API gateway, data plane clients, and storage backends.
+tags: [architecture, overview, control-plane, data-plane, backend, frontend, storage, mermaid]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T15:53:50.497Z
+    at: 2026-12-12T01:07:23.791Z
 sources:
   - id: openwiki-source-4cae579004db10634e547e3a
     resource: repo://cmd/flaggo-web/main.go
@@ -17,57 +17,53 @@ sources:
     resource: repo://go.mod
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-13T15:53:50.497Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-12T01:07:23.791Z" }
 ---
 
 # Architecture Overview
 
-Flaggo is a lightweight, self-hosted feature flag platform designed to decouple software deployment from feature release. The system separates centralized management from client-side evaluation, enabling rapid rollout adjustments, percentage-based targeting, and instant kill switches without requiring client restarts or redeployments.
+Flaggo is a lightweight, self-hosted feature flag platform designed to decouple software deployment from feature release. The system separates centralized management (Control Plane) from client-side evaluation (Data Plane), enabling rapid rollout adjustments, percentage-based targeting, and instant kill switches without requiring client restarts or redeployments [repo://README.md].
 
-## System Components
+## System Architecture Diagram
 
-Flaggo is organized around three primary binaries within a single Go module (`github.com/xarop-pa-toss/flaggo`), supported by optional relational persistence [repo://go.mod#L1-L3, repo://README.md]:
+The Flaggo platform is organized around a Control Plane (Backend API and Frontend Dashboard), a Data Plane (Client applications), and pluggable storage backends [repo://README.md, repo://go.mod]:
 
 ```mermaid
 graph TD
-    User([Browser User]) -->|Port 8090| Frontend[Control Plane Frontend<br/>`cmd/flaggo-web`]
-    Frontend -->|Reverse Proxy `/api/*`| Backend[Control Plane Backend<br/>`cmd/flaggo`]
+    Browser([Browser User]) -->|Port 8090| Frontend[Control Plane Frontend<br/>`cmd/flaggo-web`]
+    Frontend -->|Reverse Proxy `/api/*`<br/>Port 8080| Backend[Control Plane Backend<br/>`cmd/flaggo`]
     Backend -->|Postgres / In-Memory| Store[(Persistence Store)]
-    Client[Data Plane Client<br/>`examples/client`] -->|Polls Flags| Backend
+    Client[Data Plane Client<br/>`examples/client`] -->|Polls Flags & Evaluates in Memory| Backend
 ```
 
-- **Control Plane Backend** (`cmd/flaggo`): Exposes the core REST API for feature flag CRUD operations, kill switches, and rollout percentage configurations. It handles health and readiness checks, emits Prometheus metrics, supports graceful shutdown, and abstracts persistence behind a pluggable storage interface [repo://cmd/flaggo/main.go, repo://README.md].
-- **Control Plane Frontend** (`cmd/flaggo-web`): Serves the management dashboard UI and acts as an API gateway that reverse-proxies `/api/*` requests to the backend. In containerized deployments, it is the sole service that publishes a host port [repo://cmd/flaggo-web/main.go].
-- **Data Plane Client** (`examples/client`): Represents consuming applications. It periodically polls the backend API for flag definitions and evaluates feature states locally in memory per user key, printing real-time state transitions [repo://README.md, repo://examples/client/main.go].
-- **Postgres Store** (Optional): Provides durable relational storage. When configured via `STORE=memory`, the backend runs entirely in-memory, eliminating database dependencies for local development and testing [repo://cmd/flaggo/main.go, repo://README.md].
+## Core Components & Responsibilities
 
-## Monorepo & Internal Package Layout
+1. **Control Plane Backend (`cmd/flaggo`)**
+   - Exposes the core REST API for feature flag CRUD operations, rollout percentage configuration, and kill switch toggles [repo://README.md].
+   - Manages health probes (`/healthz` liveness, `/readyz` readiness) and Prometheus metrics (`/metrics`) [repo://README.md, repo://internal/http/health.go].
+   - Abstracts persistence behind the `store.Store` interface, supporting both in-memory maps for local development and Postgres databases with automatic schema migrations [repo://README.md, repo://cmd/flaggo/main.go, repo://internal/store/store.go].
 
-The repository is structured as a single Go module with shared packages under `internal/`:
+2. **Control Plane Frontend (`cmd/flaggo-web`)**
+   - Serves the management dashboard UI for operators [repo://README.md, repo://cmd/flaggo-web/main.go].
+   - Acts as an API gateway that reverse-proxies `/api/*` traffic to the Control Plane Backend (`BACKEND_URL`) [repo://README.md, repo://cmd/flaggo-web/main.go].
+   - Serves as the primary ingress component that binds to host ports in containerized deployments.
 
-- `internal/config`: Environment variable loading and validation using 12-factor configuration principles.
-- `internal/http`: Backend REST API routers, flag handlers, and health probe endpoints.
-- `internal/web`: Frontend dashboard templates/assets and HTTP reverse proxy logic.
-- `internal/store`: Pluggable storage abstraction (`store.Store` interface) supporting both in-memory maps and Postgres database backends with automatic schema migration [repo://cmd/flaggo/main.go].
-- `internal/model`: Core domain entities (feature flags, rollout settings, audit structures).
-- `internal/eval`: Deterministic client-side flag evaluation rules (kill switches, boolean states, and hash-based rollout percentages) [repo://README.md].
-- `internal/observability`: Prometheus metrics and structured logging (`log/slog`).
+3. **Data Plane Client (`examples/client`)**
+   - Represents consuming microservices or client applications.
+   - Periodically polls the Control Plane Backend API to synchronize feature flag definitions [repo://README.md, repo://examples/client/main.go].
+   - Evaluates flags locally in memory using deterministic hashing (combining flag name and user key) for rollouts, as well as immediate boolean checks and kill switches, ensuring ultra-low latency without centralized lookup overhead per request [repo://README.md, repo://internal/eval/eval.go].
 
-## Runtime Topology & Isolation
+4. **Storage Backends (`internal/store`)**
+   - **In-Memory Store (`store.NewMemory`)**: Zero-dependency store ideal for local development, testing, and ephemeral environments (`STORE=memory`) [repo://README.md, repo://cmd/flaggo/main.go].
+   - **Postgres Store (`store.NewPostgres`)**: Relational durable persistence with automatic table migration (`STORE=postgres`) [repo://README.md, repo://cmd/flaggo/main.go]. If unavailable at startup, the backend gracefully starts in a degraded readiness state (`readyz` unready) while maintaining liveness [repo://cmd/flaggo/main.go].
 
-Services communicate over structured HTTP contracts and internal network routing:
-- **`backend`**: Processes REST API requests, maintains flag states via storage backends, and listens internally on port 8080 [repo://cmd/flaggo/main.go].
-- **`frontend`**: Exposes management ports to the host machine, proxying browser traffic (`/api/*`) to the backend [repo://cmd/flaggo-web/main.go, repo://README.md].
-- **`client`**: Polls the backend API endpoint to synchronize flag states for local evaluation [repo://README.md, repo://examples/client/main.go].
+## Data & Control Flows
 
-## Key Architectural Principles
-
-1. **Client-Side Evaluation**: Flag evaluation happens within client applications rather than on every server request. Clients cache flags in memory and poll for updates at configured intervals (e.g., every 2 seconds), minimizing control plane load and ensuring low-latency flag decisions [repo://README.md].
-2. **Deterministic Rollouts**: Rollout percentages use a deterministic hash combining the flag name and user key. This ensures consistent user experience across requests without requiring centralized session tracking [repo://README.md].
-3. **Graceful Degradation**: Storage is accessed via the `store.Store` interface. If Postgres is unavailable or unconfigured in memory mode, the backend can start in a degraded readiness state (`readyz` reports unready) while still servicing liveness probes [repo://cmd/flaggo/main.go].
-4. **Command Submodels**: Binaries support subcommands (`serve`, `healthcheck`, `version`) to support container lifecycle probes and operational tooling [repo://README.md].
+- **Management Flow**: Operators interact with the Frontend UI (`cmd/flaggo-web`), which proxies requests to the Backend API (`cmd/flaggo`), which in turn persists state changes to the underlying storage store (`store.Store`) [repo://README.md, repo://cmd/flaggo-web/main.go, repo://cmd/flaggo/main.go].
+- **Evaluation Flow**: Client applications poll the Backend API at regular intervals. The client caches flag states locally and evaluates feature access in-memory against user identifiers using deterministic percentage rollout rules and kill switches [repo://README.md, repo://examples/client/main.go].
 
 ## Related Pages
 
 - [Request Flow](request-flow.md)
+- [Flag Model](../domain/flag-model.md)
 - [Quickstart](../quickstart.md)

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8bc77fdf74ebda80028ba87f7a66979d275fea8f8720c58e24fe6eaa83a89438",
+  "pageVersion": "sha256:e239579e8f1098e78bfe60ad11c32b84f8835ae8c8557c2e596a0e948f5a267f",
   "claims": [
     {
       "id": "claim_4fe4853c400d4c00a6d437b6fcf70519",
@@ -21,10 +21,50 @@
           "version": "repo-lines-v1:sha256:42064377dd716145fbbff0804450051e7d3f383d880d128cdd8acec8401c58c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMmE0ZmMyZWY4ZDNjMjcxNWUzZjlhMmFhNmZlMmFkOTdjYzNiYzk3M2Y0NTE0YWQ5Mjc4YzQxMTgyYTM0MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwM2I0N2FlNWRkNzk2OTZiZjg1ZDJlZTcyYzcxZDVmNmNhYzJiNTlkMDgwN2QwZjI4ODExODUxZmRkNDE4ODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4YTMyNGFjM2ZlZmM0Yjk1NWJkZDgwZTEzNjkyOWU4MmVhODNkMjdmOWQzODgyZTRjZjVhMWFhMWFmZmYwMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljYmZmMDYwYmY2YzFlY2I4ZjY5Njc2MjYxMjhlNjU5ZTg4YmJlNThhNWU1MzIyOWUyY2NjNTJmZWE2MTc5NWIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_6b9f6ef9a7814a6d92b4b28ccf06bd17",
+      "statement": "Runtime configuration is loaded from environment variables following 12-factor principles via internal/config/config.go with sensible defaults for port, log level, store type, and timeouts.",
+      "evidence": [
+        {
+          "resource": "repo://internal/config/config.go#L1-L36",
+          "version": "repo-lines-v1:sha256:ee285186e0b866576ecbd7ad0f28e75e4e802d14b05794ac865cb99aff2c9572:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5YWJkZTQ5YjViMzk5OWNmYTBmZDMxNjFkMjFiOGI5ODY3Y2VkYTE5YzJkNzczZGQ0ZmUyYjEwOTMwZDU0MDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkZjAzZDM3YTc4YjU0Njc3YTAwODNiODllZDIyNzA2MzFjNjMzYWUzNThiNGFjZTUyNzE2MzExYzk2MWZjMjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzYTQwYTllMmM3NTI5Y2VhMDMyYTAzYzI5NzAxZTg4ZmU5ZTQxYzA2NTQ2ODcyYTE4MDhjZWU5ZmVhNjAxZTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0abb4b633bec415a84440c10b09f4a4a",
+      "statement": "Config validation requires PORT to be non-empty, STORE to be either postgres or memory, and DATABASE_URL when STORE is postgres.",
+      "evidence": [
+        {
+          "resource": "repo://internal/config/config.go#L38-L48",
+          "version": "repo-lines-v1:sha256:dc08fbe4fd539d5a202ee2ee10464dee9708062b60527b616d09ecf8eafa7e22:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjYmZmNWYxYWI0ZGFlNzBkOWQ1OTc0ZDQ2MWY5ZTMxNDA5YzkzODNhNDgxOGMxNDhiNmJmYzA0ODZkNzU4NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2NGI1ZTIzYjYwZmExNzMwODZlNDZhMTkyNWE5ZmIzODk1ODIyYWJmNmJiOTZmYmM1YTI4MzQ4NTdkYWQ2ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4MTA3MTI4ODI4NDNlMWM0ZjU3YTc1NTBkMjY3YjhlNjNlNTUwYTlhODQ0Mjc3MTMyNWNlNjhkMjE2ZDgxOWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a803b8712b68494ab991b0ba5fdaf444",
+      "statement": "The frontend service (cmd/flaggo-web) configures its upstream backend connection via the BACKEND_URL environment variable defaulting to http://api:8080.",
+      "evidence": [
+        {
+          "resource": "repo://cmd/flaggo-web/main.go#L55-L55",
+          "version": "repo-lines-v1:sha256:fd96285f9ede80573e95ed38e7df92b5d762ca98874faa47b4f0f0df250735f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ5NjI4NWY5ZWRlODA1NzNlOTVlZDM4ZTdkZjkyYjVkNzYyY2E5ODg3NGZhYTQ3YjRmMGYwZGYyNTA3MzVmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ5NjI4NWY5ZWRlODA1NzNlOTVlZDM4ZTdkZjkyYjVkNzYyY2E5ODg3NGZhYTQ3YjRmMGYwZGYyNTA3MzVmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTFhMmJjMGUyMWJkMWM4MDY3YzE0OWM3ZGEzMmVjODU0NWZkMTcwYzY1NTVjY2ZhODVkYTA3MDBmYTc0ODUwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTNiODU3NTRjYmZiYjllZGZkMDNkZWU0YTMxY2I0MGY3NDU3ZDQ1ZDgzYjIzMjc3YmFiNGM1NTI5OTUzZTUxYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7eb297543a8b41349c98614c70ea7128",
+      "statement": "The example client configures polling behavior, control plane URL, rollout user key, and optional flag filtering via environment variables CONTROL_PLANE_URL, POLL_INTERVAL, USER_KEY, and FLAG_NAME.",
+      "evidence": [
+        {
+          "resource": "repo://examples/client/main.go#L23-L26",
+          "version": "repo-lines-v1:sha256:48594ac008128b846885425ee61a860baefcb2db53a07c64fef89de8be116c26:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmUwNTg3NjgxMDdjNzQ4ZTg2MTFlY2E5YjJlYTVmNzM4NGQ2OGI3ZDUxMmE2ZmJmYWU3NDE5NDdjNDk3ZmVjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTlmOTA5ODJlZDkxZWM5ODQyNWQxOGI0ZWU3ZDMzMDNmYjliZjRiMjU0ZTljODcyNDBiYTM5YTNkMTVjODg3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDA0N2NkMTc1NTRlN2MzOWQ3NzkzZDQ2ZTZjMjIxNmZmZmE2ZjNhZjc4MDU4ODgzYTRjYzYzNGVjODdjOTBjMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWNiMDg5YThkOTkwODIzMWIwNGQ3ZjUxMDU0YzdkN2MzOTI4MmQyZWJjNGQ2ZjRlOTE4MzZjMjFjM2Q0NWVjNCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2026-12-12T01:07:23.791Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:879ab0beda28251b3a44c83f4ee7ef8662d6c86548d81f1dfe0b9913476456d1",
+  "pageVersion": "sha256:4670ae2b8c9968697af4de1179fa10751d9dbbd35931b8beda0d05309532afe9",
   "claims": [
     {
       "id": "claim_a438c9722b654c27b0712d32b25b6131",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:1da07f6555fc3859d15a34b43b000b8cd41f5b1b0e0dc0386b2c57e4c076eedc"
+          "version": "repo-file-v1:sha256:9c7b5f5ec55c83ef490b2c6c9e570ae060d3f0c61885006637f96dfb37c4e33b"
         }
       ]
     },
@@ -18,13 +18,23 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:1da07f6555fc3859d15a34b43b000b8cd41f5b1b0e0dc0386b2c57e4c076eedc"
+          "version": "repo-file-v1:sha256:9c7b5f5ec55c83ef490b2c6c9e570ae060d3f0c61885006637f96dfb37c4e33b"
+        }
+      ]
+    },
+    {
+      "id": "claim_04cf74ea631948e5873552f7dafbfe41",
+      "statement": "The documentation deployment workflow builds MkDocs in strict mode and publishes the site to GitHub Pages on changes to wiki or configuration files.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/docs-deploy.yml",
+          "version": "repo-file-v1:sha256:f37c1a7ab62b29249b1ab0745d456f2a30f5352c7b6c01e40e9a5df67180f495"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2026-12-12T01:07:23.791Z"
   }
 }
