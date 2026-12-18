@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:910770d814c1b0cb09dae07d754e1f4d31bcef5ca506e1a3bd2cd59672050077",
+  "pageVersion": "sha256:ade27df7b6d54afc6148d87595a8fdde5c2df7dc96db0ffaa1a6249bd209a057",
   "claims": [
     {
       "id": "claim_872b888b48304ff78c7df6a26585d450",
@@ -29,10 +29,48 @@
           "version": "repo-file-v1:sha256:272b1095fe275a56751e3d73d9ee696bb8cd2b6f9940939ea26cb955e04d35c3"
         }
       ]
+    },
+    {
+      "id": "claim_57b4e7ce2110428cb2fa6a39e2d8dbbc",
+      "statement": "Flaggo packages its binaries into minimal container images using a two-stage build pattern with golang:1.27.2-alpine for compilation and gcr.io/distroless/static-debian12:nonroot for runtime execution as non-root user 65532:65532.",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile.backend",
+          "version": "repo-file-v1:sha256:cdb2cb5b9c4c247ec962d5ffe7b1def7c6a19cace5b94bddfcd0251793b25f13"
+        },
+        {
+          "resource": "repo://Dockerfile.client",
+          "version": "repo-file-v1:sha256:9f9721522c4f9b396dfefacd47ed602ec66898f13849d534b16078923a004ffc"
+        },
+        {
+          "resource": "repo://Dockerfile.web",
+          "version": "repo-file-v1:sha256:5167719502aeb6ba529446684058304c668fc4f9a4ad3c497922c68406a4dd7a"
+        }
+      ]
+    },
+    {
+      "id": "claim_23d7ca974c6c40e68e18350f2c168dc0",
+      "statement": "Docker Compose orchestrates postgres, backend, frontend, and client services on a shared private network, where only frontend publishes port 8080 to the host.",
+      "evidence": [
+        {
+          "resource": "repo://compose.yaml",
+          "version": "repo-file-v1:sha256:272b1095fe275a56751e3d73d9ee696bb8cd2b6f9940939ea26cb955e04d35c3"
+        }
+      ]
+    },
+    {
+      "id": "claim_cfac11d960204b68ad6e61adb276fc40",
+      "statement": "PostgreSQL service in compose.yaml includes a healthcheck running pg_isready to ensure database readiness before dependent services start.",
+      "evidence": [
+        {
+          "resource": "repo://compose.yaml#L1-L26",
+          "version": "repo-lines-v1:sha256:62e9a66e2408eee89c05d476609b3fd6f3a38fa87b23de332a9cb40da2aae13c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNzNmY2NkYzk5ZWE4MzU5NjdjN2RlZTdlZmJlZDFmM2NhODcyNjBkOTI5MzE4NTBmZGQ2NmRhOGNiMTJmMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlOTkxNDYzZGQ5ZTQwYjhjY2E5MjUyMTAwNjg0OGQyZTExNGYyMzBmYzk3MTZjOTNlOWZmM2M0MGEzYmNjZmEifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2026-12-18T14:39:32.981Z"
   }
 }

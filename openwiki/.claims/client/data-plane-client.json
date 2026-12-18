@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:97600f08ea64ab1d6968bc56b2d634d93c6bd601e0b5cc11c14b3c73b0eb7084",
+  "pageVersion": "sha256:ea85d6d3caa0058d6ed990f018ea56f47418a3b13b84eb0c2aaf3ad16787f257",
   "claims": [
     {
       "id": "claim_54545ba1b154497a8e1f67d45714542f",
@@ -21,10 +21,40 @@
           "version": "repo-file-v1:sha256:f5c7ce1720ca4a6accfa26f460973a4adb3c39950182e878df178a07ae3f871d"
         }
       ]
+    },
+    {
+      "id": "claim_6ab24d99c5d7443e92ac77237fe30994",
+      "statement": "The reference data plane client polls the control plane API periodically, sorts flags alphabetically, and evaluates each flag in memory for a configured user key.",
+      "evidence": [
+        {
+          "resource": "repo://examples/client/main.go#L20-L75",
+          "version": "repo-lines-v1:sha256:eec5e568c57afa7296ecb319bf341585b8854732b38c5d93299f914a0d062852:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ZWE1OGY5YTYyYWI1ZTg3YWJjZDBiZDkwMjEyZGMxNTZkOTgwZTQ0Y2E2NmU5ZGU0OGVmN2Y4MTVmNjZlODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ODg2ZGY4OWMzOGJhMGEwODIyYzExMmUxZmNkMTk2NDZhZTIyZTRmZWZkMjI4Zjk5ZTE2ODBhYTk0MDg5Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzOTljMWUzMzU5MjFmZDgwMmNhZWFlYTM1NWJiMmQ2ODViNjJjYzNmZDhkZjgyOWQ3ODg3MjZmMTFmMzM5NjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2809a1d79bc2413084f625482c8f97ce",
+      "statement": "The data plane client tracks previous evaluation states in memory to print state initialization and transition CHANGE alerts without server-side evaluation.",
+      "evidence": [
+        {
+          "resource": "repo://examples/client/main.go#L35-L68",
+          "version": "repo-lines-v1:sha256:907b515f259e484b309f0d0f7f3ab6991fcc9be14b7a97a5ad3250e59124eb42:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkMDIyZjBhODZmOWI3ZTMxZDBlNDI5NDI3OWFkMmViNmJkZTg0Nzg5OWRiNDBiZTE1MzAwZWQ1MjEzYjkzY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NDVhMjU0NTZhMzU2ZjY1NTAwNDA0NTUwOGMwNGQyODdmY2ZhNGVkNTVhZTkwMTMxNWYwZWM2NmIxYzhjMTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2NjY2MjdmZmI1N2NmM2JkMWFmZGRmYmE4OTI1ZGRmYzA3YWI2YjU5YzMyZTY5OTkxYTc5ZDUxZGJkNWY0ZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkM2NiMDAyZjJmZmQ3ZWIzYzVmOGVkZDg1NzU0ODA1MzM3ZTU0NWQ1M2NjNjIyY2ZiZWJmNWQxZDZhZTlhZjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d13ea74fa9c43eba26828be63dbb58f",
+      "statement": "The data plane client is configured via environment variables including CONTROL_PLANE_URL, POLL_INTERVAL, USER_KEY, and optional FLAG_NAME.",
+      "evidence": [
+        {
+          "resource": "repo://examples/client/main.go#L21-L26",
+          "version": "repo-lines-v1:sha256:4ac86714ba7012aa58868af3e77435de35971a99cbcadfa2c6a186f693420175:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTlmOTA5ODJlZDkxZWM5ODQyNWQxOGI0ZWU3ZDMzMDNmYjliZjRiMjU0ZTljODcyNDBiYTM5YTNkMTVjODg3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjRkYWY5NzRhNzI0YzAzMDM1YjUwYzI3Mzg2ZjBkNmVjY2MyNzYzOWFlNDUwMjA4ZTY1MTk5OWZkY2U4OTYzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWNiMDg5YThkOTkwODIzMWIwNGQ3ZjUxMDU0YzdkN2MzOTI4MmQyZWJjNGQ2ZjRlOTE4MzZjMjFjM2Q0NWVjNCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2026-12-18T14:39:32.981Z"
   }
 }

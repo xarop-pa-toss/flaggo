@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:bdf97a9a0665b5cfa7be00ceb2731aad7c8be123302b3c5b655f721b2369481a",
+  "pageVersion": "sha256:ce2b34df42e0982a3a0a68ee08c4fb166ba1a307fd62f726dd7e2fdee1eef122",
   "claims": [
     {
       "id": "claim_75985a2c557448fc9bb246f0252c1c14",
@@ -21,10 +21,52 @@
           "version": "repo-lines-v1:sha256:417f7c7dbf33f4f987c840238d70d200ad2878a8e46d59248577d35f70090773:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ODQ5YTFkM2ZiMTQ2NDNjMjUzOTE3MzgwMzk0NmExMzQyYzU0MGZiZjZiN2Y2OTViMDg5OTNmMDZjNmE2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2ZDAwMDA4YWNiMjE3YzA5MzZhNWE3MTNlYmZmZGRkMDJmM2Q0YzVmMDY1YjVhYTMwNWFhNTRiYzhkNGVlM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhYmE4ZmJjNjhkZDc2NmQ4MDI4MmY2NGRiNzdiNDA1ZmJkMzg3NmQ3NmQzMGIzMjljMmNkZjA3YWI5M2Q3M2MifQ"
         }
       ]
+    },
+    {
+      "id": "claim_cf630d80b2fa4e9ca9a7b875fc6c8a58",
+      "statement": "The frontend gateway proxies requests matching /api/ to the control plane backend, stripping the /api prefix, injecting and propagating X-Request-ID, and handling backend unreachability via a 502 Bad Gateway response.",
+      "evidence": [
+        {
+          "resource": "repo://internal/web/server.go#L51-L82",
+          "version": "repo-lines-v1:sha256:aa875ed6997b8063127d69bf2bc255b8e71828b8c46b2706f01c73198288c8b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmNWFhYzA5OWJiNzM5OTJlODEyYzJlYjVkYjBiODRkMDNmYjgzMDNjNmFiMmNmMWIyYzVhYmUxYWFhN2IzZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjMTNkNjEwOWFiOWIzYjJmMGVmMTc5MmVhMWM0ZThkODRmNGUyYjlmNmI0YzVlYzJjYTVmOTg1MzQxNDMwZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiZTQ0ODVhMTMwN2U2OTVjYTg5NzliMTk1Y2RkMDYxNjcwNDc4ZTVlNjE5Njc4OTNkNDc0ZDUwYWNmOTYwMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmZjhkYzhmZGJmMWQzOWIxYWU5Nzg0ZjkwYTAzM2M3OTg3ZGM1ZGVjYTQ3OTFjMjE3OTM3YjNiMGM3Zjg4NWYifQ"
+        },
+        {
+          "resource": "repo://internal/web/server.go#L87-L123",
+          "version": "repo-lines-v1:sha256:df7647ed99c5fedb931556b248729374008ae337f1e7b25156106c0d2cafbca1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxZWVjOWY4YjY2ZWJmOWZiMzk1MWE5ZDU1YmY3MzUzZmJkNmM4ZmE2YTNhYzRiNTY3YWExYjQwYjFmYTE1MGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlNzMwMzM0Y2NiNzZjZjZiMjU5YzE3ZGVmODJlYTE5YjYwMGU4YTQ1MjU0NDZiNzZlMTZmMjA1NjJjNDk3YTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4NTZmY2U5ZDk2NzUwNzc3NDljZWFmYmVkZmNhOWYzMTgxYTgwYmEzZWYyMTY1NzkwNWQ2NmJlMDg4YTk2YzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9383deb5caf4d868d1d8e1442a628c9",
+      "statement": "Both the frontend gateway and backend services execute a uniform middleware chain comprising RequestID generation, panic Recovery, structured slog Logging, and Prometheus Metrics collection.",
+      "evidence": [
+        {
+          "resource": "repo://internal/http/middleware/middleware.go#L18-L80",
+          "version": "repo-lines-v1:sha256:44f0e1792d8c43d1603c43869ba6e56413328ecb74b284c6d4fa4f830964948a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ZDAxNTY4ZDQzMjI5YzlhM2ExMDE2OWI1NGIyYWMyMmRmMThjYjhhZTVkMDcyNzM0MDk3YmRkZDA0MzI1NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlZjk5YjA2ODFmNWIyMjVlNjUwYjEyMjM2MWE2YjQxMWQxZjMwZWI1ODY5NTk0OGFkNjEyNTVkZWUxMWVlNWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmMjQ5NzFjNDE4ZmYzZmEzYzc0NjhkYjI2ZGRiYzg4NjIwMmE1MGU3MGFlM2I2NTg2NDA4NWU5YzdlM2E1NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3MTEyYjU5NzMxYjQ4MWJhZmE2ZGEyYWEzN2FkOTcxNjI0MjQwZGIzODJjOTdjNjEwYmZlYzY1YzFkOTU4NDYifQ"
+        },
+        {
+          "resource": "repo://internal/http/router.go#L20-L35",
+          "version": "repo-lines-v1:sha256:257a5b75c32933942a04dda30034db24e050c61c366881934844cdf17c389de2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2N2E1ZmY2Mzg2NmI2MjIxZGY5MjdmNjYxNTM3MDMwZjVlNTUyNzE4YTk4NTQyZjMwZGNhYmM0YmRjNzliOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiNTUwYmU4OTc3Zjg2ZmNiNjk3OWMyMzNlNTc5MzM0YjQ2NjQ2OWMzOTNiNTU4YmE5MTIxZDRmYTJhZmZhNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7ca5114d9eb4d5fa245c325a5478c81",
+      "statement": "Frontend health probes include /healthz returning ok directly and /readyz probing the backend readiness endpoint with a configured timeout.",
+      "evidence": [
+        {
+          "resource": "repo://internal/web/server.go#L143-L157",
+          "version": "repo-lines-v1:sha256:904addc1850c3cef9a5f13e64cfd1713ed1fae48eef8a19deda36e1e559af65a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2N2ZjYmY4NGVmMDQ3Y2I2MzM1OWExZmNiNzE1NTdmZTc0M2ViYmM0NTlkNTk1ODIxMjM0ZWY0NmY0MWZlOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkYmE4MTNlZjc3ODBhMzI0MjE5NWJkY2IzMGFjMjk0OTVkNzAyYWViZjVlNWY2MjA2NGVkODE4NWNlMjAyNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjOWJhZjQ2NDMzNWU5NmIzMTU2OTQ5ZTljYmM3NWZhYTk4MTgwYTI5YzczNDI1NjcyZTM3NjkzNzc4N2MwMDYifQ"
+        },
+        {
+          "resource": "repo://internal/web/server.go#L55-L68",
+          "version": "repo-lines-v1:sha256:746779af8ca19ef49136c75d43f5303ec922496d388b31f4cee15e2f0db75385:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMWI0OWRjNzJmNjMyNjNkYzRmODFkZDIxZGYzZWRiZmU2NWU5NjVlN2FmMjhjNDM4OGFmMjc0NThlZTYwY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzZDNlOTNmNjY4ZGNmMWE5YmU4YTQ0YjE4ZTM5NjRlYWI3MDRjNTA4MzYxZjNlNjdkZDU4MWVlMjg5OWUzNjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyMzQzZjYyNzU0MjdiYTg1ZWU3MjE2MWMyOWIzZWQxOGZhNDQ0ZWM1ZDZkNWRmNjJhYTgyMGQ5MTA3MzNhN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxMGYwMzk5ZmM2MGFhZDk5MWY4MTExMjIzYmQ1YzhjZjg5YzhiNGEyYzNlMWE1MTY5YTUzNTg5YTkzY2I3NjAifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2026-12-18T14:39:32.981Z"
   }
 }

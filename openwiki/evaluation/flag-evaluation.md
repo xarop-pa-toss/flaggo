@@ -5,44 +5,72 @@ description: In-memory flag evaluation algorithm including kill switch, enabled 
 tags: [evaluation, rollout, kill-switch, hashing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-09T18:31:04.450Z
+    at: 2026-12-18T14:39:32.981Z
 sources:
+  - id: openwiki-source-1272ca1baf6d0cd9ea048363
+    resource: repo://internal/eval/eval_test.go
   - id: openwiki-source-9ef53414007a0bac3914ddd2
     resource: repo://internal/eval/eval.go
-generated: { by: "pi", at: "2026-11-09T18:31:04.450Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-18T14:39:32.981Z" }
 ---
 
 # Flag Evaluation
 
 ## Responsibility
 
-`internal/eval/eval.go` implements `Evaluate(flag, userKey) bool`, the single
-function that decides whether a flag is on for a given user. It runs in the
-data plane (client), never on the server.
+The feature flag evaluation engine (`internal/eval/eval.go`) provides the core `Evaluate(f model.Flag, userKey string) bool` function [repo://internal/eval/eval.go#L11-L32]. It executes entirely in the data plane (client runtime), operating on cached flag definitions without making server calls or maintaining mutable state [repo://internal/eval/eval.go#L11-L32].
 
-## Algorithm
+## Evaluation Algorithm
 
-1. If `KillSwitch` is true → false (overrides everything).
-2. If `!Enabled` → false.
-3. If `RolloutPercent >= 100` → true.
-4. If `RolloutPercent <= 0` → false.
-5. Hash `name:userKey` with FNV-32a, take `bucket = hash % 100`.
-6. Return `bucket < RolloutPercent`.
+The evaluation logic proceeds through a strict sequence of checks, returning early when any condition resolves the flag state:
 
-## Properties
+```mermaid
+flowchart TD
+    Start([Evaluate f, userKey]) --> CheckKill{KillSwitch?}
+    CheckKill -- Yes --> ReturnFalse[Return false]
+    CheckKill -- No --> CheckEnabled{Enabled?}
+    CheckEnabled -- No --> ReturnFalse
+    CheckEnabled -- Yes --> CheckRolloutMax{RolloutPercent >= 100?}
+    CheckRolloutMax -- Yes --> ReturnTrue[Return true]
+    CheckRolloutMax -- No --> CheckRolloutMin{RolloutPercent <= 0?}
+    CheckRolloutMin -- Yes --> ReturnFalse
+    CheckRolloutMin -- No --> HashStep[Hash flag name and userKey with FNV-32a]
+    HashStep --> BucketStep[Compute bucket = hash % 100]
+    BucketStep --> CompareStep{bucket < RolloutPercent?}
+    CompareStep -- Yes --> ReturnTrue
+    CompareStep -- No --> ReturnFalse
+```
+*Figure 1: Control flow and decision precedence in flag evaluation.*
 
-- **Deterministic**: same flag + user key → same result across processes.
-- **Kill switch wins**: overrides enabled and rollout.
-- **Gradual rollout**: increasing `RolloutPercent` only adds users (monotonic
-  in percentage for a fixed hash).
-- **No server state**: evaluation is pure and side-effect free.
+1. **Kill Switch Override**: If `f.KillSwitch` is `true`, evaluation immediately returns `false` [repo://internal/eval/eval.go#L15-L17]. The kill switch takes absolute precedence over enablement and rollout percentages.
+2. **Enabled State**: If `f.Enabled` is `false`, evaluation returns `false` [repo://internal/eval/eval.go#L18-L20].
+3. **Full Rollout Boundary**: If `f.RolloutPercent >= 100`, evaluation returns `true` [repo://internal/eval/eval.go#L21-L23].
+4. **Zero Rollout Boundary**: If `f.RolloutPercent <= 0`, evaluation returns `false` [repo://internal/eval/eval.go#L24-L26].
+5. **Deterministic Hashing**: For intermediate rollout percentages (between `1` and `99`), the engine hashes the concatenation of the flag name, a colon separator (`:`), and the `userKey` using FNV-32a (`hash/fnv`) [repo://internal/eval/eval.go#L27-L30]:
+   ```go
+   h := fnv.New32a()
+   _, _ = h.Write([]byte(f.Name))
+   _, _ = h.Write([]byte{':'})
+   _, _ = h.Write([]byte(userKey))
+   bucket := int(h.Sum32() % 100)
+   ```
+6. **Bucket Comparison**: Returns `true` if `bucket < f.RolloutPercent`, and `false` otherwise [repo://internal/eval/eval.go#L31].
 
-## Tests
+## Key Properties
 
-`internal/eval/eval_test.go` covers kill switch, disabled, 0/100 percent, and
-determinism. See `openwiki/testing/test-strategy.md`.
+- **Determinism**: Evaluating the same flag and user key always yields identical results across processes and time [repo://internal/eval/eval_test.go#L37-L44].
+- **Kill Switch Precedence**: Emergency disablement overrides all other configuration settings [repo://internal/eval/eval.go#L15-L17].
+- **Monotonic Rollout**: Increasing `RolloutPercent` strictly expands the set of matching users for a given flag and user population [repo://internal/eval/eval.go#L31].
+- **Side-Effect Free**: Evaluation is a pure function performing no network I/O, logging, or state mutation [repo://internal/eval/eval.go#L11-L32].
 
-## Related
+## Testing Strategy
 
-- `openwiki/domain/flag-model.md`
-- `openwiki/client/data-plane-client.md`
+Unit tests in `internal/eval/eval_test.go` verify:
+- Boundary conditions (disabled flags, kill switch activation, 0% and 100% rollouts) [repo://internal/eval/eval_test.go#L14-L23].
+- Deterministic evaluation consistency for repeated calls with the same user key [repo://internal/eval/eval_test.go#L37-L44].
+- Statistical distribution of rollout percentages across simulated user populations (e.g., verifying a 30% rollout lands within expected error bounds) [repo://internal/eval/eval_test.go#L46-L54].
+
+## Related Pages
+
+- [Flag Model](../domain/flag-model.md)
+- [Data Plane Client](../client/data-plane-client.md)

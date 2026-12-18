@@ -5,7 +5,7 @@ description: REST endpoints of the Flaggo control plane for creating, reading, u
 tags: [api, http, flags, control-plane]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-09T18:31:04.450Z
+    at: 2026-12-18T14:39:32.981Z
 sources:
   - id: openwiki-source-693bc5f0b4443bd18cfa76b4
     resource: repo://cmd/flaggo/main.go

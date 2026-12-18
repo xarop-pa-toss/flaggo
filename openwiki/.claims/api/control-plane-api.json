@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:11664fc36f1e50293614b1993b7de18034d2096438f4b6ee2adb36fb05273465",
+  "pageVersion": "sha256:27e88c77cf8b8ec3f188aaed471ddd949528bb8e963b8d2be5afea816f7ee52d",
   "claims": [
     {
       "id": "claim_25937afa8100451da43fb24774b38d8c",
@@ -31,10 +31,40 @@
           "version": "repo-lines-v1:sha256:9dc837abad6df28a32e8c5b681c04a26fc399f4a2296bc3f5482147347426bfc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2NmEzNDI0MWRmZDdkZTIyMzg2NTY3ZDE1ZWUxN2RlZWIyZmY5NGY0YjExMzQwMWVhNzY1MzJkMmEwZDk1N2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmYWY2ODVjNDhmZWIzZTI5MWY5ODE0Y2MxNzRlMTUxZjcxZGY2OGU2NTVmNzc1ZjQ5NmJhNTM5MzcyNWUyMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlMjBlNTBmNDM1MTRiYmZhYWJmNDViZTlkYTNiNGYyOGEzMDA1NmM4MzhmZWFhOGU5Yzc0ODIyZjM3Mjk0NjEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_95e6b0e40e744a8093726092796a3890",
+      "statement": "FlagsHandler registers REST endpoints for feature flags under /flags and /flags/{name} when storage is initialized.",
+      "evidence": [
+        {
+          "resource": "repo://internal/http/flags.go#L23-L31",
+          "version": "repo-lines-v1:sha256:251611220f6308201afb44088b03eef2e3425f26e02da7ccd8536c15f0e0bbc5:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE0ZDQ3Mjc4YTA2NjU1YzZhZTc2YjdjYjNhMGI4YWQ2YWI2YmE4MTI1OGE0NzljMmE3ZjgxNTI1NjlmN2M4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2IwYjE2N2NlYmQyNTMwN2M3YjA2Y2VjNjhkYTJjNGYyMmY0Yjk1ODJmYjQ0NjFkMjMzMmJiZjY4ZDAyOTNkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDg4MWI1MDIxNWRhZmJmNzM4NjJhNTVlY2IzNDZlMzJmYjkzNTA4MzhiMGRlMGZkNjFiMWQ1NzVhZDAwZTY0YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd51103595eb42d492efac42dad715eb",
+      "statement": "Control plane endpoints support creating, listing, getting, replacing, deleting flags, toggling or setting kill switches, and configuring rollout percentages.",
+      "evidence": [
+        {
+          "resource": "repo://internal/http/flags.go#L33-L191",
+          "version": "repo-lines-v1:sha256:86934cc7e0368a23f0cf7520ede6acf798fdba06693fee3a08e063d35b84c782:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkZWIyNjRkMmZkNGRjY2ExZmM0YWZiZmUzZDQ2M2VjNmU4Y2JlZjk5NWNiNDNkNzFkNDc0YWJhYmMyODhiYjdhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI4N2E3Y2UxZDlmNDUxMDAwYWMyYWNjYjA4YWJlY2UzNWRmNGYyMzU1YzI0ODcxYmRlOGYzMTQwZGY4NmRlNmMwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI2N2E4YTA5ZDE3YWE2MDA5ZDA0ZjZhYTM3NDViYjE1MjIyODMxN2RkYjVjOTA2ZGM5NGZhOTYxZGQyYTIxMjk1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_a1b2c69b8edc47a5bdb48a727ac8f2a9",
+      "statement": "JSON requests enforce strict field decoding via DisallowUnknownFields and standardized error responses with JSON body.",
+      "evidence": [
+        {
+          "resource": "repo://internal/http/flags.go#L192-L198",
+          "version": "repo-lines-v1:sha256:9406213efa4c02911aa7aa35e8cea9b3104c991ad3d6332cf17458bac4730a78:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2EyM2U0ZDM5ZTEyYjcyNTdjNDY4OTEzN2UyMWJlNTYxNGQyODMzNmM0N2ZhMjdkMTFlZmJiYmRiMzU0YTE4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2MwMmI3ZDk4ZDQwMTRlMDcwODE4YzIxMDI3YTFiZTA5NDE1NTc5MjU4NzljZDVhYjczMGMzMzAzNzVjNjBkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzIxMzAxMGI0OTQ0ZTZjZWJmM2EzNjRmZDQ3MDNmZDdiZWJhMjM4ZjA5MGFkZTZmZjQzYjgzYTFjYmY1ZmU3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2026-12-18T14:39:32.981Z"
   }
 }

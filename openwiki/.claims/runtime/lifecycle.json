@@ -1,30 +1,40 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8cae6c1b62ca61a07ea63215161608663f323d0cf811df1bb47d983dd2c167e6",
+  "pageVersion": "sha256:f50990c3c8bcd34e19a0b637d3b0159e5b3c870e5795d8f89af0ffa17aa1fffd",
   "claims": [
     {
-      "id": "claim_3da97b41a3f54626949310708fe9bb3f",
-      "statement": "Backend startup selects memory or postgres store; on postgres failure it runs in degraded mode with readiness false.",
+      "id": "claim_bed452c0f96846e8b2fa26545d0b433e",
+      "statement": "The backend control plane loads configuration, initializes logging and metrics, and selects between memory and postgres stores, entering degraded mode with readiness false if database connection or migration fails.",
       "evidence": [
         {
-          "resource": "repo://cmd/flaggo/main.go#L55-L95",
-          "version": "repo-lines-v1:sha256:42064377dd716145fbbff0804450051e7d3f383d880d128cdd8acec8401c58c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMmE0ZmMyZWY4ZDNjMjcxNWUzZjlhMmFhNmZlMmFkOTdjYzNiYzk3M2Y0NTE0YWQ5Mjc4YzQxMTgyYTM0MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwM2I0N2FlNWRkNzk2OTZiZjg1ZDJlZTcyYzcxZDVmNmNhYzJiNTlkMDgwN2QwZjI4ODExODUxZmRkNDE4ODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4YTMyNGFjM2ZlZmM0Yjk1NWJkZDgwZTEzNjkyOWU4MmVhODNkMjdmOWQzODgyZTRjZjVhMWFhMWFmZmYwMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljYmZmMDYwYmY2YzFlY2I4ZjY5Njc2MjYxMjhlNjU5ZTg4YmJlNThhNWU1MzIyOWUyY2NjNTJmZWE2MTc5NWIifQ"
+          "resource": "repo://cmd/flaggo/main.go#L51-L97",
+          "version": "repo-lines-v1:sha256:14e957eeb663c55727888e865b090f145b5e2a4aed8f3398b43f3a2c01928616:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjMzNlNGNiNzk1NWVjZmUwMDRmZTg5MjE3OGYzNGQzZjg5ZWZkZWM0ZDVjZjk1NWNhMmE2ZDQ4Yjc4ZmFmYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmNGEzNGIyOWUxODY4MjMxODg5OTQ1NWQyYzI2NTdkYzNlNzhmZjgxNWIzMmJiNjQ0MmQwOTEyYzk0NGI3YTQifQ"
         }
       ]
     },
     {
-      "id": "claim_4739c1282176469d941002663d31a863",
-      "statement": "On SIGINT/SIGTERM the backend sets readiness false, calls server.Shutdown with ShutdownTimeout, then closes the store.",
+      "id": "claim_0edb70728efe4e3396726282e19297f5",
+      "statement": "On SIGINT or SIGTERM, the backend sets readiness false, shuts down the HTTP server with ShutdownTimeout, and closes the store resource.",
       "evidence": [
         {
-          "resource": "repo://cmd/flaggo/main.go#L105-L135",
-          "version": "repo-lines-v1:sha256:2d951a817c36331a7106d407b490b25f3fefdd9d5e72d0296a82c5b4ce95558a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxZDFiOWIzZjIzODc1ZWM1NDdiZTY5MmU2YWUyNjA2MjVkNmJiYzYxMTRiM2IyNzZiMzZiMWY3NWNmOThlOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMGQxMDAwZmJmN2VhYmM4MTBkNDg1MGFkOTMxNmUyMTZiZjdhNjRmNzZmYzEzNjcwZjI0MjE5MjgwYmFmODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlNmJiZGNiZThhM2I0ZThiYTMyZGQzNDc4ZGQwYTBkMWEwZDI1YWMyN2Y1ZjI1YTkyZjUyMjc2Y2IzYzgwNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzOGZhZWRjZmU5ZDBjMzIwNjA4ZDgyM2ZlZDg5MmZhNDhjY2E1NDQ5NTJlYzBmM2M5YzY4NDBkNGNiNzU3MGMifQ"
+          "resource": "repo://cmd/flaggo/main.go#L123-L136",
+          "version": "repo-lines-v1:sha256:641318bcc9ce7ce79d914591c1399513b48fe5c03a0836d03dff8003aa194e05:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNjJlNDVkZTliYzQ2MjlmYWRhYWJmZmRlMzJlOTkzMTllYWQwZWUwN2M4NjhkNThlMDgzMzNmZjI1N2MyNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1NzhlYjQxMzkzZjIxOWY0ZDMyYmExMGM3OWQxMTFiNTQzMTA2NGM2MWNjZTJlMjM3MDdmYzQ4OTFjNDE1NGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3Mzc5NjE1NWU5ZThmNWQ4MTFiZDI3NmRjNjE5NTcwOWY5NzQxMTY2YzIwYWY1NmJjYjVkODZiMzk0Yzk5ODEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_719a5189221d49e09463c816b2b90fc6",
+      "statement": "The frontend control plane gateway loads configuration, initializes the backend proxy handler, starts the HTTP server, and performs graceful shutdown on SIGINT or SIGTERM.",
+      "evidence": [
+        {
+          "resource": "repo://cmd/flaggo-web/main.go#L50-L99",
+          "version": "repo-lines-v1:sha256:93e456d47ac2df49b3420871dbd128e759e5e0794aa65da1656070537eb9df01:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmNzc1YjU0NTI3NmI1MjBjZDk4ZDEwNGI1NTk3MzgwMTM0YzRmNDRiODFkZTQ5NzEwZjczMzIwM2I5MmM5YTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmZWU3Zjk2NTIwN2E2NmE0NWExMmQ0ZDQ5NjBjMDYyMGNhYmE3NzQ0OTk2MGU1N2UzZDkwMmE4N2MwY2JiOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiMjYzMjUyNThlODVmMDQ0MWU4ZWNhNjM2ZTljNTE1YzA1NmRmZDliNjYxMDIzNjk4MzQ1MDU4ZDUxYmI1MWMifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2026-12-18T14:39:32.981Z"
   }
 }
