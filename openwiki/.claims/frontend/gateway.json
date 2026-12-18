@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:04014537af650ecf7e90e4983ecde2134c9af63b298c5a7b1da8b5087636e89d",
+  "pageVersion": "sha256:9bedd9fc678209f2db4ab83c29ac4910fcee9c44abcc71490cd15f55b4c27816",
   "claims": [
     {
       "id": "claim_463b1e9e39744ffcbd7bbf5eafef8798",
@@ -21,10 +21,50 @@
           "version": "repo-lines-v1:sha256:7342a2a0397b489e778b20b1fc04c6872d9497d1a8faf7abdc444bbae5379f33:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MGM1YTE2NDQ4MDc0OWRkNTU0OTc2ZWU4NjRlYmZlOTUxMWY5YzQ2Y2E0ZDdiMTc1NmZiNTI2NDRkNTJmODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2OGFiYmE1NTYwODQ0MTU1MDVmOTU3NmQ0OGI4MDA0NWYyMWU4MGM2MzI4M2Q3NTdhN2JkNDllNjUyOGQzZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5NjU2ZmYyNjg1YWIyNGQxN2UzY2I1YThkNjg5OWViYWUxMmMyMWExMjU5MmNlNjRmODlkZjY4ZDhmNjQ5OWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzYjAzOGIxMDI1ZjkzYmZlZTc4OGRiZWFiZmIyZWE1ZGFkZmViMmQxNjc4YjQxNTk4ODA0YjM0ZjUxM2E5MTcifQ"
         }
       ]
+    },
+    {
+      "id": "claim_f6998934e5d742a085afef9f699e9410",
+      "statement": "internal/web.NewHandler constructs an HTTP multiplexer that fronts the control plane backend via a reverse proxy on /api/, serves embedded UI assets on /static/ and /, exposes liveness /healthz, readiness /readyz probing, and Prometheus /metrics, wrapped with standard middleware.",
+      "evidence": [
+        {
+          "resource": "repo://internal/web/server.go#L35-L95",
+          "version": "repo-lines-v1:sha256:9d101a223288e8ba79de2d703db3b88b765d9b9afc0cff827218b44223640ac2:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1YmY4NmIxZmE5ZjJiNmNmMDg2ODhjNmY0MWJiZTJlNDVmODhlYmI2N2U3YjBlYTYwMWQwZWRkZWUzNzRiNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMWZiYTIxYzM0ODdiZTZjMmYzYmI4NTc1ZjRiMDVhMjFmZGQ1NWQ4YzkwMjIzMTViZWJmZmQxMWMwZWY3NWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkYTQzMDUxYzAwZDhkOTQ1YjgyMDYwYzE1ZWVkNjNlM2M2MGViYmVkZDhlOTg2OWJiNTgzMWJlODdiMzhkODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwODJiOGE1ODYyOTNlODlhNTY3NzllM2ZkYjg1YjQ1YWMxYzQwZGRiZmM4Mjk0MGM4ZjQ2YjY2MWY2M2JlMjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b15c8c8dffd44bca9c7623f3b1ccafb7",
+      "statement": "newProxy uses httputil.NewSingleHostReverseProxy with path prefix stripping (/api removed), X-Request-ID propagation from request context, and 502 Bad Gateway error handling on backend unreachability.",
+      "evidence": [
+        {
+          "resource": "repo://internal/web/server.go#L97-L135",
+          "version": "repo-lines-v1:sha256:d3e22a561a017370c25e644958f60e64d8bd4503266f8071feb09a7583e85665:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0YjM1OWNjOTkyNzY5M2RjMzgyZWYxYmJlMzhjZDJmMDYzYmI0YTcwZmE3N2QwYTYwYTNkYTMzNjIyYjY2MmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmYjRkN2YzZTdkMDNkOGQ2Nzg5ZDI4NzE5NGEzNzFiM2ZlNDcyNmFjNDQ2ZjgzZjgzMjNmYzhmNTdmYzljMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1Mzg2YWJiYzFkMzAyOGUzNDY4NDQ0N2FkOTQ2ODFmMWNmNGI4MWM3OWYxZWFjNmU5NGY3OWQ4MWQwODA5ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1YmZjMjgxODI0ZjFlZmQwZjM0ZTEyYmVmODNmZjc4ODhiODVhOWRiMDVhMDE3NzExZWE5M2U0OTRlMjk2NmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_abce85d27d414591a91150c98299c555",
+      "statement": "probe checks backend readiness by issuing an HTTP GET to the backend's /readyz endpoint with a bounded timeout.",
+      "evidence": [
+        {
+          "resource": "repo://internal/web/server.go#L161-L168",
+          "version": "repo-lines-v1:sha256:6c307ab0763ddd71c80b03da020949444f0912741a9e9b43aa4d031fc2af76bc:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTYxNmQ2NGU5ZDBjMzBkYTliYjMwYzMxMmIxNTMxOTA3NzIwYTI5N2M0Yzg2OTNlNGRiY2U2YTQxNTk5ZGJmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWM5YmFmNDY0MzM1ZTk2YjMxNTY5NDllOWNiYzc1ZmFhOTgxODBhMjljNzM0MjU2NzJlMzc2OTM3Nzg3YzAwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b6a3c3c8ea94108aea1a3e652ed873e",
+      "statement": "Dashboard assets are embedded via //go:embed ui so the frontend gateway ships as a single static binary without external asset pipelines or node_modules.",
+      "evidence": [
+        {
+          "resource": "repo://internal/web/server.go#L29-L33",
+          "version": "repo-lines-v1:sha256:4d493dd2874a6d8fdacc8344717df6302195eec748ac103d5478801dd7b74e90:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWEwMzdlYTcxNDY2ZmQ1ZTVmNDkzYThhYjJhNTQ5Y2ViMTQ2YjFlMmNhMjQwNDA0ZTdiYmQwYmJkNmQzZTkyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGNjODk1MTBhOGMwYjEzNWJiNDU4NWYxOWM5OWEyZTg3ZWM4Nzk1MzM2YjZhMGUyMjE1NjFkNTE2NzdhNTgxOSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2026-12-18T14:39:32.981Z"
   }
 }

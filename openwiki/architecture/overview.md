@@ -5,7 +5,7 @@ description: High-level system architecture of Flaggo, detailing its control pla
 tags: [architecture, overview, components, monorepo, control-plane, data-plane]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T15:53:50.497Z
+    at: 2026-12-18T14:39:32.981Z
 sources:
   - id: openwiki-source-4cae579004db10634e547e3a
     resource: repo://cmd/flaggo-web/main.go

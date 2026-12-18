@@ -1,3 +1,3 @@
 # Files
 
-- [Flag Domain Model](flag-model.md) - The Flag entity, its invariants, validation rules, and domain errors shared across API, store, and evaluation.
+- [Flag Domain Model](flag-model.md) - The Flag entity, its validation rules, invariants, and domain errors shared across API handlers, storage layers, and evaluation.

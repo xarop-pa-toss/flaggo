@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8bc77fdf74ebda80028ba87f7a66979d275fea8f8720c58e24fe6eaa83a89438",
+  "pageVersion": "sha256:1146ec18b35acc6c8446332827bb43fd737897f1cc780dfb3af2232df42157bc",
   "claims": [
     {
       "id": "claim_4fe4853c400d4c00a6d437b6fcf70519",
@@ -21,10 +21,50 @@
           "version": "repo-lines-v1:sha256:42064377dd716145fbbff0804450051e7d3f383d880d128cdd8acec8401c58c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMmE0ZmMyZWY4ZDNjMjcxNWUzZjlhMmFhNmZlMmFkOTdjYzNiYzk3M2Y0NTE0YWQ5Mjc4YzQxMTgyYTM0MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwM2I0N2FlNWRkNzk2OTZiZjg1ZDJlZTcyYzcxZDVmNmNhYzJiNTlkMDgwN2QwZjI4ODExODUxZmRkNDE4ODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4YTMyNGFjM2ZlZmM0Yjk1NWJkZDgwZTEzNjkyOWU4MmVhODNkMjdmOWQzODgyZTRjZjVhMWFhMWFmZmYwMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljYmZmMDYwYmY2YzFlY2I4ZjY5Njc2MjYxMjhlNjU5ZTg4YmJlNThhNWU1MzIyOWUyY2NjNTJmZWE2MTc5NWIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_1d860578e98d4ae3b85532052cf80324",
+      "statement": "internal/config/config.go loads backend runtime configuration from environment variables with defaults for PORT, LOG_LEVEL, STORE, DATABASE_URL, and timeout durations.",
+      "evidence": [
+        {
+          "resource": "repo://internal/config/config.go#L20-L40",
+          "version": "repo-lines-v1:sha256:65c1ff1e6b7847e121f1af33b87c17e646dc1e1dff4fbcc4e8f37fabc59e1b9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4OTRkYzgwZDA3NzE4NGJlZGQyYzgyZDQwNmM4ODhmN2VlYjgyMzdkYjc2MjlmMmRjNzA5OGEwNGU5MDJlZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1YzIzZDM5MWIzMGI4ZTA2ZDI0ZTA3NDIxMWU5ZDY5ODIyYzlmZDUxN2NiNThkNzA2NmUxZmY5YzQ5NDY4YzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyZDY4ZDg1MTFjZjJiY2UxNWQwYzJhYTVlMGRiY2JlNmJlZjU4MzdiNWM2N2NmOTZmNDkxZmUwOTc5YzM1NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhZTE5NzE3MGNhNGFjMzJjYjY5Nzg1NDFhMTYwNGIzNGRjYTRmYzExMDFlNTc4ZDY5ZDY5ZTM5NjM0YzA3MTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9238332e93ae4d899f6bf7831a121eb8",
+      "statement": "Configuration validation requires PORT to be non-empty and STORE to be either 'postgres' or 'memory'.",
+      "evidence": [
+        {
+          "resource": "repo://internal/config/config.go#L42-L53",
+          "version": "repo-lines-v1:sha256:01d3c668a7b46784867e49992ef3b6c780d14c1ed51d0429047114e5a6242e32:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MDcyYWE4M2MzNmRmNTBjMjIxNDM3ZjY5ZjE1MmViOGViNWMxZGNmY2QzNGU4YWFiYjEwODYxMGRkOTMwNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyZmZlNzA1NmI0NDA4MmFmYjhjNmE1YTI4MDJlMTI2MjJiNmUyYWY2OTg4OGRmNDc0Y2Y5ZTY3YWZiNzEwODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4MmIzMTExMGUzODllM2E1NzM0M2EzNmYyZTMyMTA5ZDliNmY0MzRlNjViOTYzYTZhM2ZjZTA0OWJkNmMyZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6fa8f119d4c4352ba4fb64eb080286e",
+      "statement": "The example client reads CONTROL_PLANE_URL, POLL_INTERVAL, USER_KEY, and FLAG_NAME from environment variables.",
+      "evidence": [
+        {
+          "resource": "repo://examples/client/main.go#L23-L27",
+          "version": "repo-lines-v1:sha256:e121081b696afbf3ec9a0b13922747bb3ed5b515c00ff4f9d8c1dc585a0f05a1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmUwNTg3NjgxMDdjNzQ4ZTg2MTFlY2E5YjJlYTVmNzM4NGQ2OGI3ZDUxMmE2ZmJmYWU3NDE5NDdjNDk3ZmVjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDA0N2NkMTc1NTRlN2MzOWQ3NzkzZDQ2ZTZjMjIxNmZmZmE2ZjNhZjc4MDU4ODgzYTRjYzYzNGVjODdjOTBjMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2MwYmY0NWQ2YTNjZThmZDU0NTk0NTg1ZWY4YjI0N2UwZWE5OTZhOGUxZjE2YTZiYTIwMmRjY2NiNTY5NDAwNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc8c3768a43740ff8be1d7338258d81a",
+      "statement": "The frontend web dashboard reads BACKEND_URL along with standard server configuration variables from the environment.",
+      "evidence": [
+        {
+          "resource": "repo://cmd/flaggo-web/main.go#L50-L60",
+          "version": "repo-lines-v1:sha256:70ab439a4a5e24d354cb01840c54b817c29f5f8e493fa3e729465c82f9704cef:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NDcyNzY5ZDAzZDIxMTUxMWIzMTYxYWIzZWZjNzMwODFlNmU5NzYyYWQxYjlhNTllNDIzMjk2MTZkYzAxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmZWU3Zjk2NTIwN2E2NmE0NWExMmQ0ZDQ5NjBjMDYyMGNhYmE3NzQ0OTk2MGU1N2UzZDkwMmE4N2MwY2JiOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4MjE1ZDk2MjY2ODFkMzA4OGM2MGNiMzAxOTY5OTQxMTEwNjc1YjM3NjBmMjg3N2UyYjg1NGNlY2I5OTE1Y2QifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2026-12-18T14:39:32.981Z"
   }
 }

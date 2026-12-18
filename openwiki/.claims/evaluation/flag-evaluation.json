@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:306cad48d1b526a6b1b859d32f116bbf5d47248a82c56c923839171ee5892278",
+  "pageVersion": "sha256:4c3910e7ed477fbf5bcbf2e205b6744c46c3aadeb0d87ab57b701f922a14319a",
   "claims": [
     {
       "id": "claim_f3e19345788f40abb902b77f107aed36",
@@ -21,10 +21,70 @@
           "version": "repo-file-v1:sha256:f5c7ce1720ca4a6accfa26f460973a4adb3c39950182e878df178a07ae3f871d"
         }
       ]
+    },
+    {
+      "id": "claim_f47cedd24e2647299850743dfc1ddd7c",
+      "statement": "Evaluate computes flag state in memory using model.Flag and userKey without server calls or side effects.",
+      "evidence": [
+        {
+          "resource": "repo://internal/eval/eval.go#L11-L32",
+          "version": "repo-lines-v1:sha256:4ea709d1dfd01d5d5a1c37b8bd2fb9ba291cff7bab195d5914dcb2dfcf91f841:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExMTAwYmNmNzRlMTQ5YmI0YTRiOTdjMzllOWQ0YTYxZjM0Nzc2NWU5MjFiNjQ5ZTkzMDVjNmRmOGU0Mzg4MmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5Y2I1ZTNjYmY2YjBjNGU1NmU5ZTQ0YzYyMTRjZDk2MWJiM2E2MDAzZjA3MGY1ZDM5YmRlMjBkNDJjNzM2NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_84a4951a12be4c568864bae02426eaba",
+      "statement": "KillSwitch takes absolute precedence over all other settings and returns false when active.",
+      "evidence": [
+        {
+          "resource": "repo://internal/eval/eval.go#L15-L17",
+          "version": "repo-lines-v1:sha256:cbf3b87558e9b0e52b7d748000b9445377bd248d82bb10278d872a618999f1ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIyZjI5ODQxOWY5YmFlOGQyNTgyYTM2NTkwNjBjNDYyMGU2NzZiOTJiYWZhZTFkYzdlMWNiYjc2NDdkOWVlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODdkMTk5ZGU1ZmNhNDI3NmI3ZjEyOWM2OGMwNDlmYmI1YjY5YTY0ZDFjMTA0NjA3YWE5ZDJiYzgwNDNiOWYxZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWJkYWE5YzJjZWZmNThjYjM1YjQ4OGYxNTA1ZGE0YjNiMTk1YjY0MDQ0ZTA5ZjA0YTMyZWMxZThlNmVmMmI2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UwNTZjNTlhNzZjODdjNTFjZGJjZWUyOTBhNzEyZjMzODI3NjRjZGFlY2ExOTkzZjI2NzgzYjAyZTBkMzljYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1780360b73fc47109852feab5ba30ae0",
+      "statement": "Disabled flags always evaluate to false.",
+      "evidence": [
+        {
+          "resource": "repo://internal/eval/eval.go#L18-L20",
+          "version": "repo-lines-v1:sha256:7e056c59a76c87c51cdbcee290a712f3382764cdaeca1993f26783b02e0d39cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIyZjI5ODQxOWY5YmFlOGQyNTgyYTM2NTkwNjBjNDYyMGU2NzZiOTJiYWZhZTFkYzdlMWNiYjc2NDdkOWVlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk1NTU4ZjMyYmZiMjIzMTgwZTc4YTc3NDI0OWE4MTZkYjA0ZTc3NTY4ODFlNWY3YzMwMjg1MzQ1OTFmZTFiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JmM2I4NzU1OGU5YjBlNTJiN2Q3NDgwMDBiOTQ0NTM3N2JkMjQ4ZDgyYmIxMDI3OGQ4NzJhNjE4OTk5ZjFhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWUxNDMzODYyM2QwMzlhNmE0NmY4MDZjNDU4NDdmMWRmODkyODk4MGUxNTAzZWVlNjY2ZWNmMDgxYjY0MDljNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3eaf710e3f2f4455b06cd32f40107ceb",
+      "statement": "RolloutPercent >= 100 returns true and <= 0 returns false.",
+      "evidence": [
+        {
+          "resource": "repo://internal/eval/eval.go#L21-L26",
+          "version": "repo-lines-v1:sha256:f09569df3b545fab31d29e251f8d799810e9321037eb68bad36960ee3c38706b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjIyOGQzYWYxOWQ5OWQ5OWM2MTg2OTFhYTI1Y2FiYWNkYTFlN2ExMTUwYzdiYTM4NTJhM2U2NWQzM2YyODExOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjBkNzM2ZDk1MzU0NzJiODRjMjExOWNjNGNiY2U1YmQ3NzM2NWU2NTNhMGY3NDI4NzBmNDQwYTk4ZjBkNjI4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2UwNTZjNTlhNzZjODdjNTFjZGJjZWUyOTBhNzEyZjMzODI3NjRjZGFlY2ExOTkzZjI2NzgzYjAyZTBkMzljYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTdiMjMzYTFmMmU2MjJjNTM3ZjM5ZjhhODU4MzY3ZTcxNGRiOTgyZWRjMjZhYjYwNThkMjFkYTk2ZGFlYzUwYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5cda2429aa9c4fe898d32c5a247dce2d",
+      "statement": "Intermediate rollout percentages hash name:userKey using FNV-32a and compare bucket < RolloutPercent.",
+      "evidence": [
+        {
+          "resource": "repo://internal/eval/eval.go#L27-L31",
+          "version": "repo-lines-v1:sha256:3e7f0738da25b3cad4138cd397b0f09c356f0159cec38d502c2137277b860a07:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZkNzA4NjA3N2ViMGUyNjQ3NDI0ZDg5MWJjZmU1NGU3YWZlZjE3MzQwMGYwY2I4NThjZDEyZDE1ZmY3ODgzMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5MDUwYTBkNjc5ZjE0MTIyY2NhMzNlYzE0NDdjMjhhMjAzNTZiMDNmNDcwMTI2ZWU5NjViMWU5ZTRjYTQ4MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGFjMDAzZDEyMWI1MWJkZmZkNjEwOGNiMzhiNzIxMzhiY2E2N2MwZjJiZjVhNTk1YWMzOGY5MTAzNDEwMzk3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6492db31b724d669f324563692663d2",
+      "statement": "Evaluation is deterministic for identical flag and user key inputs.",
+      "evidence": [
+        {
+          "resource": "repo://internal/eval/eval_test.go#L37-L44",
+          "version": "repo-lines-v1:sha256:e41dfee0db2a4c67012a55db875993d018bbc99c0aa28434d0c414f5558740d3:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmVlMTI4NzQ0Y2JiZGRmZDkwOTZkMjE2MWI0OWU2YTAwYTYwYWU4NDExOTVlMDBhZjA4ZDEyNDY0NmE3ZDkzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDZhYTUyMGFkNmNkNGFkODQwYzI3NzgyZDU4MWY5OWNlMDYyZTQ0ZDlkNGNkMTg0ZmE3Zjk3OGZjM2M0NWFjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzFiZTYxMGYyZWMyYWM0Yzk4YmVkMjg5MTQzMjQ2NzMwZTU1MGY3MDAzYTk1ZjNjNDZlNDRkZjdlNzFlM2QxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2Y0ZmJlZTJiMjE4MTlmNmZmNzk2MmJiODg1OTA3NWM0MzNhOTY1ZjNjZGYzN2U2MmU2ZjA5M2JhOWM2ZDFhNiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2026-12-18T14:39:32.981Z"
   }
 }

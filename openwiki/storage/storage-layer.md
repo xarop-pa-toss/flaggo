@@ -1,11 +1,11 @@
 ---
 type: storage-layer
 title: Storage Layer
-description: Store interface and its in-memory and Postgres implementations, migrations, pooling, and degraded-mode behavior.
+description: Storage interface and its in-memory and Postgres implementations, migrations, pooling, and degraded-mode behavior.
 tags: [storage, postgres, memory, persistence, store]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-09T18:31:04.450Z
+    at: 2026-12-18T14:39:32.981Z
 sources:
   - id: openwiki-source-f628907702addc1ee81ddcb3
     resource: repo://internal/store/memory.go
@@ -13,44 +13,95 @@ sources:
     resource: repo://internal/store/postgres.go
   - id: openwiki-source-4a81fcd95533ed8ba5a77739
     resource: repo://internal/store/store.go
-generated: { by: "pi", at: "2026-11-09T18:31:04.450Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-18T14:39:32.981Z" }
 ---
 
 # Storage Layer
 
-## Responsibility
+## Overview & Architecture
 
-`internal/store` defines the `Store` interface and two implementations:
-`MemoryStore` (dev/tests) and `PostgresStore` (production). Handlers depend on
-the interface, so storage is swappable and degraded mode is possible.
+The persistence and data layer of Flaggo is defined in `internal/store` [repo://internal/store/store.go](repo://internal/store/store.go). It abstracts flag data access behind a common interface (`Store`), allowing handlers to operate independently of whether state is ephemeral (for local development, testing, and CI) or persistent (backed by PostgreSQL in production).
 
-## Store interface
+```mermaid
+classDiagram
+    class Store {
+        <<interface>>
+        +Migrate(ctx context.Context) error
+        +Create(ctx context.Context, f model.Flag) error
+        +Get(ctx context.Context, name string) (model.Flag, error)
+        +List(ctx context.Context) ([]model.Flag, error)
+        +Update(ctx context.Context, f model.Flag) error
+        +Delete(ctx context.Context, name string) error
+        +Close() error
+    }
 
-Methods: `Migrate`, `Create`, `Get`, `List`, `Update`, `Delete`, `Close`.
-Errors use sentinel values from `internal/model` (`ErrNotFound`,
-`ErrAlreadyExists`).
+    class MemoryStore {
+        -mu sync.RWMutex
+        -flags map[string]model.Flag
+        +Migrate(ctx context.Context) error
+        +Create(ctx context.Context, f model.Flag) error
+        +Get(ctx context.Context, name string) (model.Flag, error)
+        +List(ctx context.Context) ([]model.Flag, error)
+        +Update(ctx context.Context, f model.Flag) error
+        +Delete(ctx context.Context, name string) error
+        +Close() error
+    }
 
-## MemoryStore
+    class PostgresStore {
+        -pool *pgxpool.Pool
+        +Migrate(ctx context.Context) error
+        +Create(ctx context.Context, f model.Flag) error
+        +Get(ctx context.Context, name string) (model.Flag, error)
+        +List(ctx context.Context) ([]model.Flag, error)
+        +Update(ctx context.Context, f model.Flag) error
+        +Delete(ctx context.Context, name string) error
+        +Close() error
+    }
 
-In-memory map guarded by `sync.RWMutex`. `Migrate` and `Close` are no-ops.
-Used for `STORE=memory` and for tests. Not persistent across restarts.
+    Store <|.. MemoryStore
+    Store <|.. PostgresStore
+```
 
-## PostgresStore
+## The `Store` Interface
 
-- `NewPostgres` opens a `pgxpool.Pool` and pings it.
-- `Migrate` creates the `flags` table if missing.
-- CRUD via parameterized SQL; unique violations map to `ErrAlreadyExists`;
-  `pgx.ErrNoRows` maps to `ErrNotFound`.
-- `Close` closes the pool.
+The `Store` interface defines standard CRUD operations and schema initialization:
 
-## Degraded mode
+- **`Migrate(ctx)`**: Applies schema migrations or ensures the data store is initialized.
+- **`Create(ctx, f)`**: Inserts a new flag, returning `model.ErrAlreadyExists` on collision.
+- **`Get(ctx, name)`**: Retrieves a flag by its unique name, returning `model.ErrNotFound` if missing.
+- **`List(ctx)`**: Returns all flags in the store.
+- **`Update(ctx, f)`**: Updates an existing flag, returning `model.ErrNotFound` if the flag does not exist.
+- **`Delete(ctx, name)`**: Removes a flag by name, returning `model.ErrNotFound` if missing.
+- **`Close()`**: Releases underlying database connections or resources.
 
-If connection or migration fails, `main.go` leaves `st` nil, sets readiness
-false, and omits flag routes. The process still serves health and metrics.
+Errors returned by store methods map to sentinel domain errors in `internal/model` (`model.ErrNotFound`, `model.ErrAlreadyExists`) [repo://internal/store/store.go](repo://internal/store/store.go).
 
-## Related
+## Implementations
 
-- `openwiki/api/control-plane-api.md`
-- `openwiki/operations/health-and-readiness.md`
-- `openwiki/runtime/lifecycle.md`
-- `openwiki/testing/test-strategy.md`
+### 1. `MemoryStore` (`internal/store/memory.go`)
+- **Purpose**: Designed for fast unit tests, integration tests, and local development (`STORE=memory`) [repo://internal/store/memory.go](repo://internal/store/memory.go).
+- **Concurrency Control**: Guards an underlying `map[string]model.Flag` with a `sync.RWMutex` [repo://internal/store/memory.go](repo://internal/store/memory.go).
+- **Ordering**: `List` returns flags sorted alphabetically by name [repo://internal/store/memory.go](repo://internal/store/memory.go).
+- **No-Ops**: `Migrate` and `Close` are safe no-ops [repo://internal/store/memory.go](repo://internal/store/memory.go).
+
+### 2. `PostgresStore` (`internal/store/postgres.go`)
+- **Purpose**: Production persistence layer [repo://internal/store/postgres.go](repo://internal/store/postgres.go).
+- **Driver**: Uses `github.com/jackc/pgx/v5/pgxpool` for connection pooling and concurrent queries [repo://internal/store/postgres.go](repo://internal/store/postgres.go).
+- **Initialization**: `NewPostgres` establishes the connection pool and performs a `pool.Ping` check [repo://internal/store/postgres.go](repo://internal/store/postgres.go).
+- **Schema Migration**: `Migrate` executes a DDL statement creating the `flags` table with primary key `name`, along with columns for `description`, `enabled`, `rollout_percent`, `kill_switch`, `created_at`, and `updated_at` [repo://internal/store/postgres.go](repo://internal/store/postgres.go).
+- **Error Mapping**:
+  - PostgreSQL unique violation error code (`23505`) is intercepted and translated to `model.ErrAlreadyExists` [repo://internal/store/postgres.go](repo://internal/store/postgres.go).
+  - `pgx.ErrNoRows` from `QueryRow.Scan` is mapped to `model.ErrNotFound` [repo://internal/store/postgres.go](repo://internal/store/postgres.go).
+  - `UPDATE` and `DELETE` check affected rows (`RowsAffected() == 0`) to return `model.ErrNotFound` when target records do not exist [repo://internal/store/postgres.go](repo://internal/store/postgres.go).
+
+## Degraded Mode & Startup Behavior
+
+During startup in `cmd/flaggo/main.go`, the application inspects the `STORE` configuration [repo://cmd/flaggo/main.go](repo://cmd/flaggo/main.go):
+- When `STORE=postgres`, if establishing the connection pool or running `Migrate` fails, the application logs the error, sets readiness (`health.SetReady(false)`), and runs in **degraded mode** (omitting flag routes while continuing to serve liveness health checks and Prometheus metrics) [repo://cmd/flaggo/main.go](repo://cmd/flaggo/main.go).
+
+## Related Pages
+
+- [Control Plane API](../api/control-plane-api.md)
+- [Health and Readiness](../operations/health-and-readiness.md)
+- [Runtime Lifecycle](../runtime/lifecycle.md)
+- [Test Strategy](../testing/test-strategy.md)

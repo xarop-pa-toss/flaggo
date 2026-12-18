@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:de2f1b067180010fe40702ba1e70ef1029350a68367b3044c0549f9bd26ee2a2",
+  "pageVersion": "sha256:59eff61d033b8cc1c16a725cdb94140c93d3d4a9029e28def4ea76bd83baa247",
   "claims": [
     {
       "id": "claim_db10606229d544db95dbc8d677905a79",
@@ -21,10 +21,60 @@
           "version": "repo-lines-v1:sha256:7342a2a0397b489e778b20b1fc04c6872d9497d1a8faf7abdc444bbae5379f33:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MGM1YTE2NDQ4MDc0OWRkNTU0OTc2ZWU4NjRlYmZlOTUxMWY5YzQ2Y2E0ZDdiMTc1NmZiNTI2NDRkNTJmODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2OGFiYmE1NTYwODQ0MTU1MDVmOTU3NmQ0OGI4MDA0NWYyMWU4MGM2MzI4M2Q3NTdhN2JkNDllNjUyOGQzZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5NjU2ZmYyNjg1YWIyNGQxN2UzY2I1YThkNjg5OWViYWUxMmMyMWExMjU5MmNlNjRmODlkZjY4ZDhmNjQ5OWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzYjAzOGIxMDI1ZjkzYmZlZTc4OGRiZWFiZmIyZWE1ZGFkZmViMmQxNjc4YjQxNTk4ODA0YjM0ZjUxM2E5MTcifQ"
         }
       ]
+    },
+    {
+      "id": "claim_d590b51ba7d44fd1ae03c0e8815dbee0",
+      "statement": "HealthHandler manages an atomic boolean readiness flag, serving /healthz with 200 OK and /readyz with 200 OK when ready or 503 Service Unavailable when unready.",
+      "evidence": [
+        {
+          "resource": "repo://internal/http/health.go#L11-L38",
+          "version": "repo-lines-v1:sha256:f7f8a094a5f6499c529a3ac4f3ef2550e16459644170c23be4d614f8ac6c83d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjN2MzZGZlMjllYmMyMzkxMWJkZWI0Nzc2NzI4ZGFlYTNhNjUwZTA5MDU1NTI0ODI5ZWFmMWE3Y2I4NGM4ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiODZlZjI2MTFlYjljYzM3YTBmNzg5ZWJhMmM0ZjM0Y2Q1NGRmYzdkMjVhMmViOGYxMmM0MjVjOWQ5OWM3OWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4NjM1OWFkY2NhZTNmOWI0Y2QyYzQxZjQ2YWIxY2Q1MGFlODdhZmNlMWU4ZmUyYTZiMzg2MjIyMmU2MmJiMjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_69f750c8365149f8a520beba068e4855",
+      "statement": "When PostgreSQL connection or migration fails during startup, the backend enters degraded mode, keeping /healthz healthy while setting readiness to false and omitting flag routes.",
+      "evidence": [
+        {
+          "resource": "repo://cmd/flaggo/main.go#L60-L86",
+          "version": "repo-lines-v1:sha256:79acb08a276b92052811b9c37f4b3be3fd9509f83d04e4a39fea0b463869c7e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0NmNhOGNjYTNkMDY0M2VjN2QyZDBhMzIzNjE4MGUyNWZiMWJkZDNlZGJlYmU5MTk5MTEzMzhkOTE2YmE3MWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0OTc5ZmYyNGNlMTU5MDhiNjgwZWRhYWYzZjE5N2I5YjQ2MDkyZGU4NjAyZjZjYWY1MzkyYTdlMDY5ZDNhZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxMzlhMzA5NzUyZmU2MTBlZGZmMzVjMDczYmIyZmRhNjE4YjhjNjEzNTk3MWY3MjgzNzYyNzZkOTUyYmFhOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlZjYzYmFlYzU5NTdkYTg4M2EyNjg4NDNlNTI5Nzg2ZDBhNjRjMzc1YjQ2YWUzYjFiYTNmMzA2ZTYzZjhhNDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e13d254128004447b171f10729bc5839",
+      "statement": "The frontend gateway exposes /readyz by probing the backend control plane readiness endpoint with a bounded ReadyTimeout.",
+      "evidence": [
+        {
+          "resource": "repo://internal/web/server.go#L45-L71",
+          "version": "repo-lines-v1:sha256:b26deec8e33e72e8a89c683ea8a9f21015a1f04ab0f2751393151a3f28bb20b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MjQyOTE3ZjNkOGY4YjY2NzE1ZTZmMjNiMjExYWE5ZGI3YTFiMmZhN2YxMzY4MjZjMzQxZjg4ZDc1OWU1YTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4N2ZkNTZhNDgxMjMxNjBiZTEyN2QxN2M5NjVlNTJiMWQxOGJkNmM5ZmJhMDIwMjc2YmJmNWFjMDc0NmIxYjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwNzU4NjNkZDBlYzIzNGY3ZjJiMWU0YmI2ZjVkNjcxMTM3YjZmNDZjMjUxMjk4OWQwZWY3NWMwMDBmMWI4ZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2MjgwN2RkMjFiY2E3YjZjZjZhOTQwNmNjNmJjYTVmMjZjMTdjZDJjMzk1Mzg4MmM3MmM3OTFhZTg0MmM5MWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aee1d175602046188660bc900541c4e6",
+      "statement": "Both flaggo and flaggo-web provide a built-in healthcheck CLI subcommand that queries the local health endpoint with a 2-second timeout, enabling healthchecks in scratch or distroless container images without external tools.",
+      "evidence": [
+        {
+          "resource": "repo://cmd/flaggo/healthcheck.go#L10-L44",
+          "version": "repo-lines-v1:sha256:c728b4e2331e771b97c36cda859abfe0c36960a4be254ed1313ca569698abed0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2OTg2OTEwMDQyMjgyYzZkMzc3Yzk4NjdmYjM4N2EyZmM4YzNkODUzMTZjMzFjZWM1ZDc1OTIzNWJmMzhmZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5ZWRkNzJiYTZiNDAwODNjZTk1MjY5ZmE1NmZjZjNhYzFiZDk4MjIxYWE2NjIxYTY4M2Y3ZDU2MzJiYjIxZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f93f4645cfa64ddd9230822282efcc5c",
+      "statement": "On receiving a shutdown signal, main.go immediately sets readiness to false before initiating HTTP server shutdown to allow orchestrators and gateways to drain traffic.",
+      "evidence": [
+        {
+          "resource": "repo://cmd/flaggo/main.go#L115-L127",
+          "version": "repo-lines-v1:sha256:03d01d37f6ee114389941fd7bb981e2e266061cb5a1edd4382e5f22939a9555b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NDMyYmI1YmVkYzk0MTg2MzM3MTc1YTc0Yzk4ZDA4YjY3OGZjZDcwMDhlYTgyYWZmNmE5ZjFkZWEwZjg0ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwYjUwNDMxYTZiODBlNDg0YjM1MjAwMjkyMjYyOWEwNzZlMzFlZTkwNzU4NTczYjhkNDRjMzVjMDZmOTA5MjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViZTNjOTkyM2RhODM4NmJjOTgzNzRiZGNmODYyYmMyZmUzNjg4ZjE3OGJlZDRjOGZiODE2ZjE1YjUwZDhhMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4MDNlMzE4NDQyNTMyMGQ5ZDZmMWU4YWUwYmM3ZGM1NzE1NmU0NGE5NDZhZDY2YWQ4YjQ3NGMyZTVkYmQ3MzMifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2026-12-18T14:39:32.981Z"
   }
 }
