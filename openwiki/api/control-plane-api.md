@@ -5,86 +5,72 @@ description: REST endpoints of the Flaggo control plane for creating, reading, u
 tags: [api, http, flags, control-plane]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-09T18:31:04.450Z
+    at: 2026-12-25T15:27:18.290Z
 sources:
   - id: openwiki-source-693bc5f0b4443bd18cfa76b4
     resource: repo://cmd/flaggo/main.go
   - id: openwiki-source-5839211a1058172e61dce73f
     resource: repo://internal/http/flags.go
-generated: { by: "pi", at: "2026-11-09T18:31:04.450Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-25T15:27:18.290Z" }
 ---
 
 # Control Plane HTTP API
 
 ## Responsibility
 
-The control plane exposes a small REST API over feature flags. It is the only
-write path for flag state: the dashboard (frontend gateway) and any external
-automation talk to these endpoints, and the data plane (polling clients) reads
-them. All handlers live in `internal/http/flags.go` (`FlagsHandler`) and are
-wired into the mux by `Register`.
+The control plane exposes a REST API for feature flag management (`repo://internal/http/flags.go`). It serves as the primary write and management path for feature flags, handling creation, updates, deletion, kill switch toggles, and rollout adjustments. The frontend gateway and external automation interact with these endpoints, while data-plane clients poll flag state.
 
 ## Entrypoints
 
-- `cmd/flaggo/main.go` builds a `FlagsHandler` only when storage is usable
-  (`case "memory"` or successful Postgres `Migrate`); otherwise the process
-  runs in degraded mode with no flag routes.
-- Routes are registered in `internal/http/router.go` via
-  `d.Flags.Register(mux)` only when `d.Flags != nil`.
+- `internal/http/flags.go` defines `FlagsHandler`, which implements `NewFlagsHandler` and route registration (`Register`).
+- `cmd/flaggo/main.go` constructs a `FlagsHandler` when storage is initialized successfully; otherwise, the application runs in degraded mode without flag routes.
+- Routes are registered in Go's `net/http` ServeMux via `Flags.Register(mux)` (`repo://internal/http/flags.go#L24-L33`).
 
 ## Endpoints
 
-| Method | Path | Purpose |
-|---|---|---|
-| `POST` | `/flags` | Create a flag |
-| `GET` | `/flags` | List all flags (sorted by name) |
-| `GET` | `/flags/{name}` | Get one flag |
-| `PUT` | `/flags/{name}` | Replace a flag |
-| `DELETE` | `/flags/{name}` | Delete a flag |
-| `POST` | `/flags/{name}/kill-switch` | Toggle/force kill switch |
-| `PUT` | `/flags/{name}/rollout` | Set rollout percentage |
+| Method | Path | Request Body | Response | Purpose |
+|---|---|---|---|---|
+| `POST` | `/flags` | `model.Flag` | `201 Created` (`model.Flag`) | Create a new feature flag |
+| `GET` | `/flags` | None | `200 OK` (`[]model.Flag`) | List all feature flags sorted by name |
+| `GET` | `/flags/{name}` | None | `200 OK` (`model.Flag`) | Retrieve a specific feature flag by name |
+| `PUT` | `/flags/{name}` | `model.Flag` | `200 OK` (`model.Flag`) | Replace or update an existing feature flag |
+| `DELETE` | `/flags/{name}` | None | `204 No Content` | Delete a feature flag |
+| `POST` | `/flags/{name}/kill-switch` | Optional `{"kill_switch": bool}` | `200 OK` (`model.Flag`) | Toggle or force the flag kill switch |
+| `PUT` | `/flags/{name}/rollout` | `{"rollout_percent": int}` | `200 OK` (`model.Flag`) | Update the flag rollout percentage |
 
-Health and metrics endpoints (`/healthz`, `/readyz`, `/metrics`) are served
-separately; see `openwiki/operations/health-and-readiness.md`.
+Health and readiness probes (`/healthz`, `/readyz`, `/metrics`) are served separately; see operational documentation.
 
-## Request flow
+## Request Flow and Lifecycle
 
-1. Request enters the mux in `internal/http/router.go`.
-2. Middleware chain (outermost first): `RequestID` → `Recovery` → `Logging` →
-   `Metrics` → mux. See `openwiki/api/middleware.md`.
-3. Handler decodes JSON with `DisallowUnknownFields`, validates the model,
-   calls the `Store`, and re-reads the persisted row before responding.
+```mermaid
+sequenceDiagram
+    participant Client
+    participant Router as Mux / Middleware
+    participant Handler as FlagsHandler
+    participant Store as Store
 
-## Contracts and invariants
+    Client->>Router: HTTP Request (e.g., POST /flags)
+    Router->>Handler: RequestID -> Recovery -> Logging -> Metrics -> Handler
+    Handler->>Handler: Decode JSON (DisallowUnknownFields) & Validate
+    Handler->>Store: Create/Get/Update/Delete operation
+    Store-->>Handler: Result / Error
+    Handler-->>Client: JSON Response (200, 201, 204, or Error)
+```
 
-- `model.Flag` requires a non-empty `Name` and `RolloutPercent` in `[0,100]`
-  (`internal/model/flag.go` `Validate`).
-- Create rejects duplicates with `409 Conflict` (`model.ErrAlreadyExists`).
-- Get/Update/Delete/Rollout on a missing flag return `404 Not Found`.
-- Update forces the path name onto the body (`f.Name = name`), so the URL is
-  authoritative.
-- Kill switch accepts an optional `{"kill_switch": bool}`; when omitted it
-  toggles the current value.
-- Rollout validates the new percentage before persisting.
+1. **Routing & Middleware**: Requests enter via `net/http` ServeMux through the middleware chain (`RequestID` → `Recovery` → `Logging` → `Metrics`).
+2. **Decoding & Validation**: JSON payloads are decoded using `json.NewDecoder` with `DisallowUnknownFields()` enabled (`repo://internal/http/flags.go#L187-L192`), ensuring strict contract enforcement.
+3. **Domain Validation**: Flag models are checked against domain invariants (`repo://internal/model/flag.go#L15-L25`), requiring a non-empty `Name` and a `RolloutPercent` between 0 and 100 inclusive.
+4. **Persistence**: Validated operations are delegated to the underlying `store.Store` implementation (in-memory or Postgres). State changes re-read the persisted row to return the authoritative model state.
 
-## Failure behavior
+## Contracts, Invariants, and Error Handling
 
-- Malformed or unknown JSON fields → `400 Bad Request`.
-- Validation failure → `400 Bad Request`.
-- Store errors other than not-found/already-exists → `500 Internal Server
-  Error` with a generic message; details go to the slog logger with the request
-  id.
-- In degraded mode (no store), flag routes are simply not registered, so
-  requests hit the default mux and return `404`.
+- **Duplicate Creation**: Attempting to create a flag with an existing name returns `409 Conflict` (`model.ErrAlreadyExists`).
+- **Not Found**: Operations (`GET`, `PUT`, `DELETE`, `KillSwitch`, `Rollout`) on a non-existent flag return `404 Not Found` (`model.ErrNotFound`).
+- **URL Authority**: For `PUT /flags/{name}`, the name from the URL path overrides any name field provided in the JSON body (`f.Name = name`).
+- **Kill Switch Behavior**: The `POST /flags/{name}/kill-switch` endpoint accepts an optional JSON payload `{"kill_switch": bool}`. If omitted (`nil`), it inverts the current `KillSwitch` boolean value (`repo://internal/http/flags.go#L125-L135`).
+- **Rollout Percentage**: The `PUT /flags/{name}/rollout` endpoint validates that `rollout_percent` is within `[0, 100]` before updating persistence (`repo://internal/model/flag.go#L20-L23`).
+- **Error Responses**: Validation errors and malformed JSON return `400 Bad Request` with an `{"error": "..."}` JSON payload. Internal storage errors return `500 Internal Server Error` while logging details via `slog`.
 
-## Configuration
+## Representative Tests
 
-No endpoint-specific configuration. The base path is fixed; the frontend
-gateway rewrites `/api/<path>` to `/<path>` (see
-`openwiki/frontend/gateway.md`).
-
-## Representative tests
-
-`internal/http/flags_test.go` exercises create/list/get/update/delete and
-kill-switch/rollout against the in-memory store. See
-`openwiki/testing/test-strategy.md`.
+- `internal/http/flags_test.go` exercises control plane endpoints (create, list, get, update, delete, kill switch, and rollout) against the in-memory store.

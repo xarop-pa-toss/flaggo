@@ -1,3 +1,3 @@
 # Files
 
-- [Flag Domain Model](flag-model.md) - The Flag entity, its invariants, validation rules, and domain errors shared across API, store, and evaluation.
+- [Flag Domain Model](flag-model.md) - Core Go domain model definition for feature flags, validation rules, rollout percentages, and domain errors shared across API, storage, and evaluation.

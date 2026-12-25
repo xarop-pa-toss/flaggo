@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6967c97353a8649b0e7d91cbb0a30641bca74129a5dd1acc448329be87325c37",
+  "pageVersion": "sha256:d82a123db3f755e0ba9442ea5676516db3b6333814492b2d2748f60730430921",
   "claims": [
     {
       "id": "claim_d6d04920851c4c05bac8b175a69d0542",
@@ -25,10 +25,48 @@
           "version": "repo-file-v1:sha256:31f1e14bca14686e1f3a7f18e5b5d3550d282f98605c865731fd577da903172b"
         }
       ]
+    },
+    {
+      "id": "claim_354ce1f992434a699f7dbe0b93010fed",
+      "statement": "The model.Flag struct defines feature flag attributes including Name, Description, Enabled, RolloutPercent, KillSwitch, CreatedAt, and UpdatedAt with JSON tags.",
+      "evidence": [
+        {
+          "resource": "repo://internal/model/errors.go",
+          "version": "repo-file-v1:sha256:31f1e14bca14686e1f3a7f18e5b5d3550d282f98605c865731fd577da903172b"
+        },
+        {
+          "resource": "repo://internal/model/flag.go",
+          "version": "repo-file-v1:sha256:1f779dc193f921e003f8ed6cf2e12ba50e5c207b891c1e2a076a30a1d3d32f55"
+        }
+      ]
+    },
+    {
+      "id": "claim_bbc4a6c04d4b4edcbe108f99e73af52d",
+      "statement": "Flag validation enforces that Name is non-empty (returning ErrInvalidName) and RolloutPercent is between 0 and 100 inclusive (returning ErrInvalidRollout).",
+      "evidence": [
+        {
+          "resource": "repo://internal/model/errors.go#L6-L7",
+          "version": "repo-lines-v1:sha256:02148fcf76807fbf41b0eb615795589a69720fc95306790932163a6844d7d580:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWUzMjg1YjAxZTRhNDM2OTk3OTFkNGM3OTA0MjcyYjc1YmY1Mzc2M2E3OTlhZDg1ZWNhZjJhNmYxZDIwMWVkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFlMDIzZGE1NGI5ZDI1M2Q1Yjk5NzBkMzljMzJkMTg1YzNmYjlkZGIzODBjODA2YWI2ZjI3MzdkY2NiODg0ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTJhMzYwZjc5ZDkxZmNiYWQ1MzE3MDkyNGM1MzM4ZTMyNTk3YWM1YjgyZjViZTFjZGNjOGExZTk1MzA1NzM2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWU4MWE5ZmYzYTIwOWU5Y2I0MDEwMTZmZTJkZjVhZWViM2JkODU4ZGQwMGRhODc0M2IwMzI1ZmUxZDQ4MzhkNSJ9"
+        },
+        {
+          "resource": "repo://internal/model/flag.go",
+          "version": "repo-file-v1:sha256:1f779dc193f921e003f8ed6cf2e12ba50e5c207b891c1e2a076a30a1d3d32f55"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c2af5b733b148079ea9cf6cd346532d",
+      "statement": "Sentinel errors ErrNotFound, ErrAlreadyExists, ErrInvalidName, and ErrInvalidRollout decouple domain validation and storage outcomes across handlers, stores, and evaluation.",
+      "evidence": [
+        {
+          "resource": "repo://internal/model/errors.go",
+          "version": "repo-file-v1:sha256:31f1e14bca14686e1f3a7f18e5b5d3550d282f98605c865731fd577da903172b"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2026-12-25T15:27:18.290Z"
   }
 }

@@ -1,3 +1,3 @@
 # Files
 
-- [Metrics and Logging](metrics-and-logging.md) - Prometheus metrics, structured JSON logging via slog, and request correlation across the backend and frontend.
+- [Metrics and Logging](metrics-and-logging.md) - Prometheus metrics definition, structured JSON logging via slog, panic recovery, and request correlation across services.

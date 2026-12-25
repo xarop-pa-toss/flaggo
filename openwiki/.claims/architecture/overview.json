@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4ac1926822845527c272bbc12d4f6292e35022a2800f0656ced07f73f9402bb9",
+  "pageVersion": "sha256:92b04df853cee14e0f3b47f2c7a569be1a22f5b1c378cc90011a6c8b6cfde9ab",
   "claims": [
     {
       "id": "claim_b499304b26744a71bc63509b21614ad0",
@@ -71,10 +71,80 @@
           "version": "repo-file-v1:sha256:82748cf388941153b070cdd3b82a3a982076714356b5b06e4c70ef0fbe689609"
         }
       ]
+    },
+    {
+      "id": "claim_807621c917c243eda74fccc04938299b",
+      "statement": "Flaggo is structured as a single Go module (github.com/xarop-pa-toss/flaggo) comprising three core binaries: the Control Plane Backend (cmd/flaggo), the Control Plane Frontend dashboard and API gateway (cmd/flaggo-web), and the Data Plane client example (examples/client).",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L1-L20",
+          "version": "repo-lines-v1:sha256:9fb04c829060439ad4343bede11f08f6ab36827a7b73e973e5d3cc7490e984fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyYzRjMWU4MjEzZjAwN2EyNDRjODRhYWIzYzgxNWM5ZjUxZjcyMjA1NTdkODg5ZDE5YjUzNzU0ZjQwNGVmMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiNjllMjgyZmRjNDBiOTE1Y2IxNWVjNWY0MDc1NGUzZDA0YTE3OTcyNzc0YTM5OTA5NDM1MmQ2YWU2Mjc1NTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMTZkMDVjN2Y5NTk2YjA3NjMzYjUyOWIxN2JhN2FiMmIxMjdjMWUxZDY1M2FkMGQ0MDE5YjMxMDc2MmQ2YTIifQ"
+        },
+        {
+          "resource": "repo://go.mod#L1-L3",
+          "version": "repo-lines-v1:sha256:c6ffaef454663d97a5c8637ad43871f7760526798d2cac4707f233b2b553138c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJlODgyNDE4MGY1NzAwMzIyNzc1MzdkN2U5ZGVkOGE0ZThlYWQwYTVmNjcwZDVlZGMwYWYwYWIwZjk4NzA4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGYyMmExY2I2MTVlMzMxZGUzYzlkNTNjZjI5ZjExZTU3ZWVjMDYzMmMwM2NmYzViYWMzMmYwZTM3NDQwMjFiOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2E2MzQ3ZTM4MDc0MjY0OWFjODNlNjVhMTE3ODkxNWZjODBjMTgwNWU4NTIwZTEzZDg5MDU4MjM1ZWJiOWM2YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b89cacbedeba4b86b8bd6552cb7bcc5b",
+      "statement": "The Control Plane Backend (cmd/flaggo) exposes REST APIs for feature flag CRUD, kill switches, and rollout percentages, supporting pluggable in-memory or PostgreSQL storage backends, health probes, Prometheus metrics, and structured logging.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L15-L25",
+          "version": "repo-lines-v1:sha256:0587dd92de5f0358882dfd04709ebf617dbea0abd6c11153ec012331de2e5951:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MDI0N2E1NGZkYTliMDNiN2JiY2I1NDlmZjUwNGMyNmFlOWUyODQ0ODU2Yjk2NWZlNDVkYmEwMTA2ODBjMGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjOTM1ZDU1OGUxZTBhZWYzYTlhMTgxOGQ3NGVkODVjY2Q4OTllMmRiMmRkMDU1ZmU2MWIwYjY5MmQxZDJhODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiNDI2YjBmOGU4ZDE0MmRlZjgzMzE4NDJmMDAwMDBhMjhjNmY1NWRhZWNkOGM0ZWUzZWMxZGNiODI1ZWIwNTYifQ"
+        },
+        {
+          "resource": "repo://cmd/flaggo/main.go",
+          "version": "repo-file-v1:sha256:82748cf388941153b070cdd3b82a3a982076714356b5b06e4c70ef0fbe689609"
+        }
+      ]
+    },
+    {
+      "id": "claim_7096e40f81184b9f81dba0d8022aea2e",
+      "statement": "The Control Plane Frontend (cmd/flaggo-web) serves the management dashboard UI and acts as an HTTP reverse proxying gateway at /api/* to forward browser requests to the backend API.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L15-L25",
+          "version": "repo-lines-v1:sha256:0587dd92de5f0358882dfd04709ebf617dbea0abd6c11153ec012331de2e5951:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MDI0N2E1NGZkYTliMDNiN2JiY2I1NDlmZjUwNGMyNmFlOWUyODQ0ODU2Yjk2NWZlNDVkYmEwMTA2ODBjMGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjOTM1ZDU1OGUxZTBhZWYzYTlhMTgxOGQ3NGVkODVjY2Q4OTllMmRiMmRkMDU1ZmU2MWIwYjY5MmQxZDJhODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiNDI2YjBmOGU4ZDE0MmRlZjgzMzE4NDJmMDAwMDBhMjhjNmY1NWRhZWNkOGM0ZWUzZWMxZGNiODI1ZWIwNTYifQ"
+        },
+        {
+          "resource": "repo://cmd/flaggo-web/main.go",
+          "version": "repo-file-v1:sha256:12f987c1e51b77c09557b92c4e17254103567cb08c308e9cd82c54a381fb4381"
+        }
+      ]
+    },
+    {
+      "id": "claim_86c92b58e23e464abf8fc356c786a18a",
+      "statement": "The Data Plane client (examples/client) acts as a consuming application that periodically polls the backend API and evaluates feature flags locally in memory based on user keys and rollout rules.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L5-L15",
+          "version": "repo-lines-v1:sha256:847145ce73c268f4001f343eeeb6e7edeb3923b508707e7ed05eddefb9872fc4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYzZmYmY0MGU0NDdjOGUxNDY1NDIxOTJmMThiMDU0MDg3MmI1MTM1ZTkxMGQ4ZjgzZWU0NWY0ZmFjYmJlOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhYmNiNjdkZWMyZTU3NWE4MjU4MmI5ZGM2YjY3NGVkYTg5NWUxYzBkNmQ0Yzc2YTNhNGY3ZTcwMmFhNmU2YjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhNDA0YjM1MDhkMGUwMGI3ZGJiMDFjOTI4MDliZjkyODU1Yzk2OWQ1Yzg2Yjg0NDBjYjVmYmY0YzY5MGQwZjQifQ"
+        },
+        {
+          "resource": "repo://examples/client/main.go",
+          "version": "repo-file-v1:sha256:b5a4978eebdb034d2f05c25421d0626ce9a7d75be7fa5c385191c65d94168b94"
+        }
+      ]
+    },
+    {
+      "id": "claim_3df2c1027b5843cbae919da576aefe86",
+      "statement": "Internal packages under internal/ organize shared concerns including configuration, REST routing and handlers, web dashboard server, storage abstractions, core domain models, evaluation logic, and Prometheus observability.",
+      "evidence": [
+        {
+          "resource": "repo://internal/http/router.go",
+          "version": "repo-file-v1:sha256:a891b48434624cae2be47627d5525251577cfe64a07d6a114358a9ec5aa42b3a"
+        },
+        {
+          "resource": "repo://internal/store/store.go",
+          "version": "repo-file-v1:sha256:4f1d96cc7c26e3db235bc94ccb19ec3ba790405b48c6a2dbc5cebabc4a728685"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-13T15:53:50.497Z"
+    "at": "2026-12-25T15:27:18.290Z"
   }
 }
