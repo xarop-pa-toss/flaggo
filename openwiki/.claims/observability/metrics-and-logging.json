@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:116606719d95ef40eab716f466c8eea417d103c42b656208ff7e02e2784a8c9d",
+  "pageVersion": "sha256:5e26d5bf3669f43291e0869fec6ef5b8425bb95703085593ac7b1711f06323ba",
   "claims": [
     {
       "id": "claim_2df8afd259ce4ee1ba314696ac800136",
@@ -29,10 +29,30 @@
           "version": "repo-lines-v1:sha256:33866133b0c292059201ae086578f7583fdb5fb62ce199fd58dfc5428e6a4dbc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMWZiYTIxYzM0ODdiZTZjMmYzYmI4NTc1ZjRiMDVhMjFmZGQ1NWQ4YzkwMjIzMTViZWJmZmQxMWMwZWY3NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMWI0OWRjNzJmNjMyNjNkYzRmODFkZDIxZGYzZWRiZmU2NWU5NjVlN2FmMjhjNDM4OGFmMjc0NThlZTYwY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNzZlZTUzM2U1YjdkNDdjMWZiYjVmZjYyOTU5MjRhZGU2YjgzODE5MTE1NzE1Y2YwNzVlYTQ1N2NlMWMxN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzYTRlNTRmMzdlNzFmN2UyMDM3NmU3YjAxMjM1Y2NlYTk5MDUxZjA3YWFiZWQwNTE4MGU0ZTU4ODA3YTQ2MWUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_31219710d5ec44bcb4c71921fdd71097",
+      "statement": "observability.Metrics defines Prometheus counter flaggo_http_requests_total and histogram flaggo_http_request_duration_seconds registered via prometheus.Registerer.",
+      "evidence": [
+        {
+          "resource": "repo://internal/observability/metrics.go",
+          "version": "repo-file-v1:sha256:6a006f76a89605070a2caeb47107afeca33b364caa288cd0cd4ec996f7ad09b2"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c164098805e49feb925d81a2832b753",
+      "statement": "The HTTP middleware layer provides request ID correlation via X-Request-ID, structured JSON access logging via slog, panic recovery with error logging, and Prometheus metric recording for every request.",
+      "evidence": [
+        {
+          "resource": "repo://internal/http/middleware/middleware.go",
+          "version": "repo-file-v1:sha256:9ace5838114eb3c73300edb055b2f845d6d2ac0cb73978922c59aeeda106618a"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2026-12-25T15:27:18.290Z"
   }
 }

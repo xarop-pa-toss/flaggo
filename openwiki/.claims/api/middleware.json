@@ -1,11 +1,15 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b0db94aeb119304fb4635a18e845638804c2e052a2472d09c5276d4b31e1a65e",
+  "pageVersion": "sha256:fd79a2e840fc07b8c1f102711588d58fa848233f1675173d106a90610e1c16a3",
   "claims": [
     {
       "id": "claim_77dedcfcfd9049d8bfa63bad3520a976",
       "statement": "Middleware is applied in the order RequestID, Recovery, Logging, Metrics around the mux in both backend and frontend routers.",
       "evidence": [
+        {
+          "resource": "repo://internal/http/middleware/middleware.go#L18-L82",
+          "version": "repo-lines-v1:sha256:1c637951b7b052f5373eb18c2c15d71e0e4603c91dff9fb898d164abf7a668ec:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ZDAxNTY4ZDQzMjI5YzlhM2ExMDE2OWI1NGIyYWMyMmRmMThjYjhhZTVkMDcyNzM0MDk3YmRkZDA0MzI1NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwZjhjMTMxODJiMjc0NGQ1YTU0Yzc0Y2NlNmY2ZGI4NzQ0ZjcxYzAyYjIwMGIxMzlkMTg1ZGQ4MGZjMTQ4ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmMjQ5NzFjNDE4ZmYzZmEzYzc0NjhkYjI2ZGRiYzg4NjIwMmE1MGU3MGFlM2I2NTg2NDA4NWU5YzdlM2E1NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1NmFhNTRkZTE5NDQxYmJiZDMwZTEzYjk3ZmJjZDdhNjg3Y2Q3NjkwNzBjZWVhZDgwMjExMzAxNzFmOTM3NWUifQ"
+        },
         {
           "resource": "repo://internal/http/router.go#L24-L33",
           "version": "repo-lines-v1:sha256:525502ec1713cd822cc3835d4931d2fc49bef8ce9bd66bdc3c8b0909482baf46:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0N2JlNmMyOWZlNmE4OTk4OGYxNDcwZWEwZGViMjg5M2UwNmVmYjllMTQ3ZGUxNmU1Zjc4NjViOGI1YWFlZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNzRjYTE1ZmM4ZjJjMDBiNGMzNTA3MTIyYjc0ZGY3MDAzZGQ0Mjg2YjU4MDI3YTRkYWQ1MmY0NDRmMThmOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2ZWFkODY2YmExMzZhNDQ0MzYyNjQ5OGYzYmJkNDk2NmY2M2I3MzEwY2M1MTFhMjMwMDVjNTNlZGZjNjE5NzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiYjM0NDQ4ZmI5OGI4MGM0NDUyNjg2Y2Q2ODA0MmJiZDgzOGYwMTJkYWE4YTNlYzQ2ZTA2NTAzNDQ5ZWE1ZDIifQ"
@@ -21,6 +25,10 @@
       "statement": "The frontend gateway propagates the generated request id to the backend via X-Request-ID and strips the backend's echoed copy to avoid duplicate headers.",
       "evidence": [
         {
+          "resource": "repo://internal/http/middleware/middleware.go#L18-L37",
+          "version": "repo-lines-v1:sha256:fec16bf5f80708933d0771717d64a39f61c1c2f657e9a95d13fde056b4fccc8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ZDAxNTY4ZDQzMjI5YzlhM2ExMDE2OWI1NGIyYWMyMmRmMThjYjhhZTVkMDcyNzM0MDk3YmRkZDA0MzI1NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmMjQ5NzFjNDE4ZmYzZmEzYzc0NjhkYjI2ZGRiYzg4NjIwMmE1MGU3MGFlM2I2NTg2NDA4NWU5YzdlM2E1NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0NTY1NTgyYmZlOGMxMzk3MzU4Yzg4OTk5MjdjNzZiZTc5MmEwYzgzZDdjMDQyOGViZjlkMmY2N2FlM2ZlZGYifQ"
+        },
+        {
           "resource": "repo://internal/web/server.go#L95-L125",
           "version": "repo-lines-v1:sha256:33866133b0c292059201ae086578f7583fdb5fb62ce199fd58dfc5428e6a4dbc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMWZiYTIxYzM0ODdiZTZjMmYzYmI4NTc1ZjRiMDVhMjFmZGQ1NWQ4YzkwMjIzMTViZWJmZmQxMWMwZWY3NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMWI0OWRjNzJmNjMyNjNkYzRmODFkZDIxZGYzZWRiZmU2NWU5NjVlN2FmMjhjNDM4OGFmMjc0NThlZTYwY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNzZlZTUzM2U1YjdkNDdjMWZiYjVmZjYyOTU5MjRhZGU2YjgzODE5MTE1NzE1Y2YwNzVlYTQ1N2NlMWMxN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzYTRlNTRmMzdlNzFmN2UyMDM3NmU3YjAxMjM1Y2NlYTk5MDUxZjA3YWFiZWQwNTE4MGU0ZTU4ODA3YTQ2MWUifQ"
         }
@@ -29,6 +37,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2026-12-25T15:27:18.290Z"
   }
 }

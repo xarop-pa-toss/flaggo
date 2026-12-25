@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:879ab0beda28251b3a44c83f4ee7ef8662d6c86548d81f1dfe0b9913476456d1",
+  "pageVersion": "sha256:feeef081e1b2a784c553536b66b42e4c09844620e343498563815b2c18796b3f",
   "claims": [
     {
       "id": "claim_a438c9722b654c27b0712d32b25b6131",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:1da07f6555fc3859d15a34b43b000b8cd41f5b1b0e0dc0386b2c57e4c076eedc"
+          "version": "repo-file-v1:sha256:9c7b5f5ec55c83ef490b2c6c9e570ae060d3f0c61885006637f96dfb37c4e33b"
         }
       ]
     },
@@ -18,13 +18,47 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:1da07f6555fc3859d15a34b43b000b8cd41f5b1b0e0dc0386b2c57e4c076eedc"
+          "version": "repo-file-v1:sha256:9c7b5f5ec55c83ef490b2c6c9e570ae060d3f0c61885006637f96dfb37c4e33b"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f4da6d3c2964f8aa15147db78ec4bfd",
+      "statement": "GitHub Actions workflows automate Go testing, linting, compilation checks, and documentation deployment on pushes and pull requests to main.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:9c7b5f5ec55c83ef490b2c6c9e570ae060d3f0c61885006637f96dfb37c4e33b"
+        },
+        {
+          "resource": "repo://.github/workflows/docs-deploy.yml",
+          "version": "repo-file-v1:sha256:f37c1a7ab62b29249b1ab0745d456f2a30f5352c7b6c01e40e9a5df67180f495"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a6835bed25541dc90df1a29aeb8b5b0",
+      "statement": "Go CI paths-ignore skips workflow runs when only documentation or wiki files change.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L8-L23",
+          "version": "repo-lines-v1:sha256:95e978da54443ef1665d69da482cc84caa24a772767edb3f4f7ac59a43ef6ce1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NDZmZjdkOGRhMDAyYTcxNTNhY2FmNjg5OGI4ZTYxYWRiMTE0YTgwMGI1Yzk3NTA0MTBlZjY3ZjAxNDU5OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwM2JhYzZmZWQ1ZGE5YmViMzJhMjYzZGZjY2I2YzQ5NzU4OWQyODMyZjViNTBjMjM4NDVkNDNjNDQ3Y2RjMmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxMmEwMzliNTBmMjZjM2I4MjBlNDNkNGY3MmU0MTA4OTA5NTM5NGIyZGNkMGU5MDI3ZmIxYTA1Yjc0MjQ4YjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwMmU0M2M2ZjUzYmFkODQ2YmUyNzc2OTFjYWExMTRmYzU2ODZkN2UyNThkNWJjODkxMTAxNGVkMjI4MDU2OTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c9e19872a9b4e9f9cb1fe899fcdf3de",
+      "statement": "Documentation deployment runs mkdocs build --strict and uploads the site artifact for GitHub Pages.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/docs-deploy.yml#L16-L33",
+          "version": "repo-lines-v1:sha256:5bee0ff119dcbdfdb7d370de445168280aa73ca47dd1a1c4e0f4db93e99002ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZTNjNjBkYjI1M2NiY2VhNzI0YWFkZDkxOGViOTQ2NjRmN2M2N2U3ODRmNzk2Zjc4NGNmMTAyMjA3ZDI2YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0Y2Q0M2ExZjlmMGMzZTdhYTVjNDk4OWFiMDY2OWVhYzIyZmEyNDQ2M2FiOTlkZGFhNzUxZGJhY2E2MGVmMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjYzg0MTU0OTE3Njk0Y2U2YTMxYWRjNDZkMjcwZTNkMzNkOTJhZmE2ZDhiZTI4ZjUyN2Q4MTkyOGMzZGI2YTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyYjZlOGMxZTNiM2Q5OTAzMWU2ZmNkNzUwOTY1NzEyOGE1MDEyOWE4MGUwMjI5NDkzYmZlZDVjMjVmZWI5NmUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2026-12-25T15:27:18.290Z"
   }
 }
