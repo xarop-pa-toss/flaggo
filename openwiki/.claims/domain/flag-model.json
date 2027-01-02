@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6967c97353a8649b0e7d91cbb0a30641bca74129a5dd1acc448329be87325c37",
+  "pageVersion": "sha256:0f4923865a73b743b2f74e8993e5a47a9c4d63ec9f2302f828936eecfdabca3c",
   "claims": [
     {
       "id": "claim_d6d04920851c4c05bac8b175a69d0542",
@@ -25,10 +25,40 @@
           "version": "repo-file-v1:sha256:31f1e14bca14686e1f3a7f18e5b5d3550d282f98605c865731fd577da903172b"
         }
       ]
+    },
+    {
+      "id": "claim_2319c7e7b1b5404ea47b793ea357e858",
+      "statement": "model.Flag represents a feature flag with name, description, enabled status, rollout percentage, kill switch, and creation/update timestamps.",
+      "evidence": [
+        {
+          "resource": "repo://internal/model/flag.go#L8-L16",
+          "version": "repo-lines-v1:sha256:6b5ca4502c71ce8b2a73a92cb29c76e1f043c8c30ff0110c0b28606bb8804bf7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODA0MjNjMjFlYTY3ZTJhNzYxNGY5YzgyOWMyNGRjOWQwYmY0NGY4OTM5NTgzODdlMTk2N2FlZTYwZmRmZGU1NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTA0NzYyMGZlNTA1YTdkNjc2MTUzOTE0MTY3OTNmODViNTk2NGY2M2QwYzMzY2M5NzhlZmM0OWI1ZWFiZTIwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjBiNTI4ZDM2MDE0OTc0NDRmNDAxNzU5MTg3NjUyMGY3NjJhYmY4MDhhM2ZlMzZhY2U5YzI4YTE4YTM2Nzk2MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f27d525263c446bb9017e63413c17c53",
+      "statement": "Flag.Validate enforces that Name is non-empty and RolloutPercent is between 0 and 100 inclusive.",
+      "evidence": [
+        {
+          "resource": "repo://internal/model/flag.go#L19-L26",
+          "version": "repo-lines-v1:sha256:1172a2c1b8c0fde9566b324efa0589bcad8f318de599ec8b2f176edb30b39256:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTI4MDA2OTgzYzVjYjQxNmFjM2I5ZjE3ZWM3NTNmMTEyOTY0MWIyMGIxM2ExZGIyMzk4NTE4MzU1YzJkYzIzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmUyNTA4MWMyOTcyZTM1NmQ0Zjc1ZTc4YTQ4Zjg2ZThiYjkyOWY0ZTY2ODUwN2QzNDRjMjU1NzZkNDM2NTJmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ccdadcfff0b243619b8adf9fc29e603e",
+      "statement": "Shared domain sentinel errors include ErrInvalidName, ErrInvalidRollout, ErrNotFound, and ErrAlreadyExists.",
+      "evidence": [
+        {
+          "resource": "repo://internal/model/errors.go#L4-L9",
+          "version": "repo-lines-v1:sha256:97bc3e24ec8b8dd1d44bd98bdf64fc83d497d8e1efe2dc2fadde9b8aa8965aa4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTg1NTQ0ODc4NjA5ZmNjM2Y0NGIxMzRmNTg2N2Q4MzExZTUzY2UyMzgwOWM3MDRmMDIzZmZhYjg4YjhmOWY1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTM0YWY4MzE3ZTQ3ZWU5MDY1NDI1OGNlZTY5M2RkOGYyMjlmNjI5ZTE2MzljNTJiZDllOGQ0ZTJjZDdiMDYxYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2027-01-02T15:01:54.092Z"
   }
 }

@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:29e454930eb5a6520b0dbb6589c1d1a8025d5d805ad20fd5058b4bea265ad70c",
+  "pageVersion": "sha256:eaa8bf40f6e70c117df9404e5731bceabdcebe32cb76e6105028679b07a5eaeb",
   "claims": [
     {
       "id": "claim_6304037033594049b22160d7281924d6",
-      "statement": "Handler and eval tests use the in-memory store so they run without Postgres; CI sets STORE=memory.",
+      "statement": "Handler and eval tests use the in-memory store so they run without Postgres; CI sets STORE=memory and executes go test -v ./...",
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:1da07f6555fc3859d15a34b43b000b8cd41f5b1b0e0dc0386b2c57e4c076eedc"
+          "version": "repo-file-v1:sha256:9c7b5f5ec55c83ef490b2c6c9e570ae060d3f0c61885006637f96dfb37c4e33b"
         },
         {
-          "resource": "repo://internal/http/flags_test.go",
-          "version": "repo-file-v1:sha256:4dbc641b3783527515b85573c4a2636b919e1a72ae884efe7eb2ef0dfe208e81"
+          "resource": "repo://.github/workflows/ci.yml#L50-L53",
+          "version": "repo-lines-v1:sha256:d389710a1e2fb252999063179a34212e113e970204bfd338e27776c0d2effcb3:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQ0NWQ4NzFmN2Y0ODM1NGFlOTA5NDkxNzQ1NTcyOWM4MzQ0ZmIyZmE1NDdiNGQ3NjVmOWUxNmQ0Mzc2ZTlhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzRiOTAwYzcwYjRmODBjYThkMjkzYmI0MWEyZDcwMDU2YWU3M2I5ZWQzNGYwMzQ2OTZhOWVhZjM5MWU4MWIxMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWIyZGVhMmNkYjgwMjEzMDRiYmY2OTExYWQwOWNiNmQxNWI4NjkwMjc3MzAzMjBhOWJhMjYzN2U0Zjc0ZDFmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDkwOWQxMjlmODI5OTI1YTQ4MDFmM2I1ZmNlNWU0YWU5ZTM5Mzk3NWExZDIxNjAyOTY1ZmNlN2FjY2Y1MjdkNSJ9"
         }
       ]
     },
@@ -33,10 +33,42 @@
           "version": "repo-file-v1:sha256:a68a242df181b72f6b727976eac1ada933f83a185d834f9690f4a17902d61fce"
         }
       ]
+    },
+    {
+      "id": "claim_73e3f582f8b941ec8e3b9a08b9effcf2",
+      "statement": "The evaluation test suite covers kill switches, disabled states, rollout boundaries, determinism, and distribution rates.",
+      "evidence": [
+        {
+          "resource": "repo://internal/eval/eval_test.go",
+          "version": "repo-file-v1:sha256:88a8dbd848a46344f87a49a07baeda3c560e8d783d268f4c12f64300a57fe6ae"
+        },
+        {
+          "resource": "repo://internal/eval/eval_test.go#L10-L54",
+          "version": "repo-lines-v1:sha256:8dc7c81283f0ea7dfe4509306df28bc7910ea2c5214465697ad380be7334d11a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkN2E0YWM1OGU4ZWYwZTQ2ZjcyZmNmMGQ2ODQ2NWNhYzYwZTU4YTAwMGM1OTAyYWFlMzNhOGQxMTQzNGY1NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxZWI4ODIxMWIxZTljOTI1ZTI5NzE5YWViYWU3ZGY2ZWJiZWZkMjFkN2YzMjNjMGIxODZjNDM5MzdhZGI5ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b017f41f5cf44f8b79625b62d677ed4",
+      "statement": "HTTP and web server tests use in-process httptest servers and memory stores to test CRUD endpoints, dashboard rendering, static assets, and gateway proxying without external infrastructure.",
+      "evidence": [
+        {
+          "resource": "repo://internal/http/flags_test.go",
+          "version": "repo-file-v1:sha256:4dbc641b3783527515b85573c4a2636b919e1a72ae884efe7eb2ef0dfe208e81"
+        },
+        {
+          "resource": "repo://internal/web/server_test.go",
+          "version": "repo-file-v1:sha256:a68a242df181b72f6b727976eac1ada933f83a185d834f9690f4a17902d61fce"
+        },
+        {
+          "resource": "repo://internal/web/server_test.go#L24-L52",
+          "version": "repo-lines-v1:sha256:01c2d2891d9f0acf45cabfeaf86b6bbeaeb4721734bb2548ec546a6582253453:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3NGIwNzU5MTE4MmJiMmYzOTdhZTY4YTZjY2QzOGUwOGVjZGQwNWU1ZWNjYzM3ZTUxYTA4MWZhNGViMzIxZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMGM0OTE3NWI1MjczNzY4N2JhZjJlZWYyYWQzYzFmZjFjZjI1ZjU2NDlkNTVlOTU4YmU1YWVkYjI2NGNmNDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwYTg4YzZiMmFiODQ0YjhhYzM4NmE5ZDNhYmExNDcxYmU5OGFmYzZkNDU0YjIwYmNjZjYwMTMxNTY5MmMxNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0MjZkYzU0Y2Y0YTAxMTE4ZWRjZmE1OTBlMjM1NjBkNTk0MTFmOTBiZWE0ZmQ4MWQ3MjdiNTEwOThkZWQ4MDgifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2027-01-02T15:01:54.092Z"
   }
 }

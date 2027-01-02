@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:de2f1b067180010fe40702ba1e70ef1029350a68367b3044c0549f9bd26ee2a2",
+  "pageVersion": "sha256:e47171ec57882aef884f33d85a85e3242198f5c10d175e1fd25a49dae87ab046",
   "claims": [
     {
       "id": "claim_db10606229d544db95dbc8d677905a79",
@@ -21,10 +21,48 @@
           "version": "repo-lines-v1:sha256:7342a2a0397b489e778b20b1fc04c6872d9497d1a8faf7abdc444bbae5379f33:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MGM1YTE2NDQ4MDc0OWRkNTU0OTc2ZWU4NjRlYmZlOTUxMWY5YzQ2Y2E0ZDdiMTc1NmZiNTI2NDRkNTJmODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2OGFiYmE1NTYwODQ0MTU1MDVmOTU3NmQ0OGI4MDA0NWYyMWU4MGM2MzI4M2Q3NTdhN2JkNDllNjUyOGQzZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5NjU2ZmYyNjg1YWIyNGQxN2UzY2I1YThkNjg5OWViYWUxMmMyMWExMjU5MmNlNjRmODlkZjY4ZDhmNjQ5OWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzYjAzOGIxMDI1ZjkzYmZlZTc4OGRiZWFiZmIyZWE1ZGFkZmViMmQxNjc4YjQxNTk4ODA0YjM0ZjUxM2E5MTcifQ"
         }
       ]
+    },
+    {
+      "id": "claim_6d59684eea5c4e87bdd6fbbb38db5a36",
+      "statement": "The control plane backend exposes /healthz for liveness (always returning 200 OK) and /readyz backed by an atomic boolean readiness state that returns 503 Service Unavailable when the store fails or during shutdown.",
+      "evidence": [
+        {
+          "resource": "repo://cmd/flaggo/main.go",
+          "version": "repo-file-v1:sha256:82748cf388941153b070cdd3b82a3a982076714356b5b06e4c70ef0fbe689609"
+        },
+        {
+          "resource": "repo://internal/http/health.go",
+          "version": "repo-file-v1:sha256:967f035337a9fce18ec807ce4d4194bf4058545cd85f98d39f492e3d2c93fac3"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ec78e2b964a43178940979ce49dd19d",
+      "statement": "The frontend gateway exposes /healthz and /readyz, with /readyz actively probing the backend control plane /readyz endpoint with a bounded timeout.",
+      "evidence": [
+        {
+          "resource": "repo://internal/web/server.go",
+          "version": "repo-file-v1:sha256:13b0c1dbde1196983d342f42f54cdaad51eea539dd79f564478dc3015e7f9161"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2e91ee244aa4263a17689f2de520dfd",
+      "statement": "Both Flaggo binaries implement a built-in healthcheck command that tests the local /healthz endpoint with a two-second timeout for container orchestration without external shell tools.",
+      "evidence": [
+        {
+          "resource": "repo://cmd/flaggo-web/healthcheck.go",
+          "version": "repo-file-v1:sha256:1d72a2b6539a130033d9cb701ab744a5f514f57a57b76806c2e688983c5a2260"
+        },
+        {
+          "resource": "repo://cmd/flaggo/healthcheck.go",
+          "version": "repo-file-v1:sha256:48ac4ffb9e50f72a4ed7e80699891fef8defa37b715544779e9645b9a0311c2e"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2027-01-02T15:01:54.092Z"
   }
 }

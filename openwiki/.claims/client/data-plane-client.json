@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:97600f08ea64ab1d6968bc56b2d634d93c6bd601e0b5cc11c14b3c73b0eb7084",
+  "pageVersion": "sha256:8a55cb1150192332a54f9bba19b1b63e5ce6c9501dd99f43043af0f4ade455be",
   "claims": [
     {
       "id": "claim_54545ba1b154497a8e1f67d45714542f",
@@ -21,10 +21,40 @@
           "version": "repo-file-v1:sha256:f5c7ce1720ca4a6accfa26f460973a4adb3c39950182e878df178a07ae3f871d"
         }
       ]
+    },
+    {
+      "id": "claim_897892089db74b93aecdc58082509a01",
+      "statement": "examples/client/main.go implements the reference data plane client that polls the control plane API, evaluates flags locally in memory for a designated user key, and logs state transitions without requiring process restart.",
+      "evidence": [
+        {
+          "resource": "repo://examples/client/main.go",
+          "version": "repo-file-v1:sha256:b5a4978eebdb034d2f05c25421d0626ce9a7d75be7fa5c385191c65d94168b94"
+        }
+      ]
+    },
+    {
+      "id": "claim_2580476e502942ab95c14dcbebeaa166",
+      "statement": "The polling loop queries /flags or /flags/{name} at POLL_INTERVAL, handles network errors with retries, sorts flags alphabetically by name, and tracks previous state in-memory to emit [CHANGE] logs on flips.",
+      "evidence": [
+        {
+          "resource": "repo://examples/client/main.go#L37-L74",
+          "version": "repo-lines-v1:sha256:13d8adf4013f8bad78f5171f39760ddd0878670d412c8204f2cc653d273276fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0YzVhYmI4YzljNWM0OTBjZWVkYTVmNDI3YTMwMGY1NjFlNDUzZWYyNjZlNDNiODE4NGU4Mjk5NjU0ZjMxYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2MzBjYTBiNjAzYTkwZmQ1MDc0MWEyY2M3ZmZhZjRmMDIzMTk2ODJjYmQ1OWJiMmI0NjgyMWNkNjNiZTI3YmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxMmNjYzNiMTRjNGQ1MDk3NzQ2ZjM3MWJmNjVlMjZkYWFkM2QyNzcwNTQ0YjNmMzQ3MDY4N2M2MzVlODc3MjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d09325ec26b947a3a83f6f2af6b1e7be",
+      "statement": "Client configuration is controlled via environment variables CONTROL_PLANE_URL, POLL_INTERVAL, USER_KEY, and optional FLAG_NAME.",
+      "evidence": [
+        {
+          "resource": "repo://examples/client/main.go#L29-L34",
+          "version": "repo-lines-v1:sha256:b51b47decd07a9554a5caab84781431d9b9709a025bfedcc286ae9d8a5841d91:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDcwNWJjZjliYTAwOTFiNzI2MTk5NzY2N2E2ODk4NzhkOTZmNzYzNWIyOWVmNzBmMTA0ZmU1N2EzMTVmYzUxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGViZDIwYzIyZjgyNjgxMmMxMjdkOTJmOTIxMjFjMDZhNjQyMzllOTFlOTI5YmQ0ZWYyZTBlNjg5ZjEzMzJkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdjNTlhNWM4NTI3MDVkMmQxYzJkYTI1Zjg4Y2I3ZDQ1Mzk5NDg2NmQxYTg4NDVlOTVkZWNjNDdhMDczNjc5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjk3MDMwMjE5YTgyYjA3OGZiNzU2MzQ2NGIyYjc0NDU2NDFlNzgwMDc2MGZhYTc4ODFmY2M1OTQwNDkzNjIyYyJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2027-01-02T15:01:54.092Z"
   }
 }

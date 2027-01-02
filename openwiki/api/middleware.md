@@ -1,74 +1,136 @@
 ---
 type: api-reference
 title: HTTP Middleware
-description: The middleware chain (request ID, recovery, logging, metrics) applied to every request in both backend and frontend, including ordering and correlation.
-tags: [middleware, http, observability, request-id]
+description: The cross-cutting HTTP middleware chain (request ID, panic recovery, structured access logging, and Prometheus metrics) applied across backend and frontend servers.
+tags: [middleware, http, observability, request-id, panic-recovery]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-09T18:31:04.450Z
+    at: 2027-01-02T15:01:54.092Z
 sources:
+  - id: openwiki-source-993789787071e9ec6a9b9ca6
+    resource: repo://internal/http/middleware/middleware.go
   - id: openwiki-source-e689a4a46f2ebef989178800
     resource: repo://internal/http/router.go
   - id: openwiki-source-3ae86643bd52d54c1a51eeef
     resource: repo://internal/web/server.go
-generated: { by: "pi", at: "2026-11-09T18:31:04.450Z" }
+generated: { by: "openwiki/0.9.0", at: "2027-01-02T15:01:54.092Z" }
 ---
 
 # HTTP Middleware
 
 ## Responsibility
 
-`internal/http/middleware/middleware.go` provides four cross-cutting concerns applied
-to every request in both the control plane backend and the frontend gateway:
-request identity, panic recovery, structured access logging, and Prometheus
-metrics. Ordering is defined in `internal/http/router.go` (backend) and
-`internal/web/server.go` (frontend).
+`internal/http/middleware/middleware.go` provides four cross-cutting HTTP middleware concerns applied uniformly to every request in both the control plane backend (`internal/http/router.go`) and the frontend gateway (`internal/web/server.go`):
 
-## Chain order (outermost → innermost)
+1. **Request Identity (`RequestID`)**: Assigns or propagates the `X-Request-ID` correlation header.
+2. **Panic Recovery (`Recovery`)**: Catches handler panics, logs them with request context, and returns a 500 Internal Server Error.
+3. **Structured Access Logging (`Logging`)**: Emits one structured `slog` access log line per request.
+4. **Prometheus Metrics (`Metrics`)**: Records request counts and duration histograms.
 
-1. `RequestID` — assigns/propagates `X-Request-ID`.
-2. `Recovery` — catches panics, logs them, returns 500.
-3. `Logging` — emits one slog line per request with method, path, status, duration, request id, remote.
-4. `Metrics` — increments `flaggo_http_requests_total` and observes
-   `flaggo_http_request_duration_seconds`.
-5. mux (handlers).
+---
 
-## Request ID propagation
+## Middleware Chain Order
 
-- `RequestID` reads `X-Request-ID` from the incoming request; if absent it
-  generates 16 random hex bytes.
-- The id is stored in the request context (`requestIDKey`) and echoed on the
-  response header.
-- `RequestIDFromContext` exposes it to handlers and downstream calls.
-- The frontend gateway sets `X-Request-ID` on the proxied request to the
-  backend, so a dashboard action correlates across both services. The backend's
-  echoed copy is stripped by `ModifyResponse` to avoid duplicate headers.
+Both servers construct their HTTP handler chain in **outermost-to-innermost** order. When an HTTP request arrives, it passes through the chain in sequence, reaches the `net/http` mux, and then unwinds back through response writers and loggers.
 
-## Recovery
+```mermaid
+sequenceDiagram
+    participant Client
+    participant RequestID as RequestID Middleware
+    participant Recovery as Recovery Middleware
+    participant Logging as Logging Middleware
+    participant Metrics as Metrics Middleware
+    participant Mux as HTTP Mux / Handlers
 
-`Recovery` wraps the handler in a deferred recover. On panic it logs the panic
-value, path, and request id, then writes `500 Internal Server Error`. This
-prevents a single handler panic from crashing the process.
+    Client->>RequestID: HTTP Request (Optional X-Request-ID)
+    Note over RequestID: Ensures request_id in context & response header
+    RequestID->>Recovery: Passes request with context
+    Note over Recovery: Defers recover()
+    Recovery->>Logging: Invokes next handler
+    Note over Logging: Records start time & wraps ResponseWriter
+    Logging->>Metrics: Invokes next handler
+    Note over Metrics: Records start time & wraps ResponseWriter
+    Metrics->>Mux: Dispatches to route handler
+    Mux-->>Metrics: Response (Status & Body)
+    Note over Metrics: Observes duration & increments request counter
+    Metrics-->>Logging: Unwinds
+    Note over Logging: Emits slog.Info("request") with duration, status, method, path
+    Logging-->>Recovery: Unwinds
+    Recovery-->>RequestID: Unwinds
+    RequestID-->>Client: HTTP Response with X-Request-ID
+```
 
-## Logging
+In Go code (`internal/http/router.go` and `internal/web/server.go`), the wiring reads as follows:
 
-`Logging` wraps the response writer to capture the status code, records start
-time, and emits one `slog.Info("request", ...)` line after the handler returns,
-including duration in milliseconds.
+```go
+var h http.Handler = mux
+h = middleware.Metrics(d.Metrics)(h)
+h = middleware.Logging(d.Logger)(h)
+h = middleware.Recovery(d.Logger)(h)
+h = middleware.RequestID(h)
+```
 
-## Metrics
+This means execution flows:
+1. `RequestID` (outermost)
+2. `Recovery`
+3. `Logging`
+4. `Metrics` (innermost before mux)
 
-`Metrics` records per-request counters and histograms using
-`observability.Metrics` (`flaggo_http_requests_total`,
-`flaggo_http_request_duration_seconds`), labeled by method, path, and status.
-The `/metrics` scrape endpoint is registered separately in the router.
+---
 
-## Configuration
+## Middleware Components
 
-None. Middleware is always applied; metrics require a non-nil `*observability.Metrics`.
+### 1. Request ID (`RequestID`)
 
-## Representative tests
+- **Behavior**: Inspects incoming requests for the `X-Request-ID` header. If absent or empty, it generates a cryptographically secure 16-hex-byte identifier (`newRequestID()` using `crypto/rand`).
+- **Propagation**: Stores the request ID in the request context under an unexported context key (`requestIDKey`) and sets the `X-Request-ID` response header.
+- **Context Access**: Handlers and downstream components retrieve the ID via `middleware.RequestIDFromContext(ctx)`.
+- **Frontend / Backend Correlation**: The frontend gateway extracts the request ID from context and explicitly sets `r.Header.Set("X-Request-ID", id)` when proxying API requests to the backend (`internal/web/server.go`). The backend's echoed header is stripped on the response via `ModifyResponse` to prevent duplicate headers.
 
-`internal/web/server_test.go` verifies gateway `/healthz` and `/readyz`
-behavior; middleware ordering is exercised indirectly by handler tests.
-See `openwiki/testing/test-strategy.md`.
+### 2. Panic Recovery (`Recovery`)
+
+- **Behavior**: Wraps downstream handlers in a deferred `recover()` block.
+- **Error Handling**: If a handler or middleware panics, `Recovery` catches the panic value, logs it at `ERROR` level using the provided `slog.Logger` (including the request path and request ID), and responds with `500 Internal Server Error` (`http.Error(w, "internal server error", http.StatusInternalServerError)`).
+- **Safety**: Prevents unhandled panics from crashing the entire server process.
+
+### 3. Structured Access Logging (`Logging`)
+
+- **Behavior**: Wraps the `http.ResponseWriter` via an internal `responseWriter` helper to capture the resulting HTTP status code.
+- **Timing**: Measures request duration using `time.Since(start)`.
+- **Output**: After the handler returns, emits a single structured log line via `log.Info("request", ...)` containing:
+  - `method`: HTTP method (`GET`, `POST`, etc.)
+  - `path`: Request URL path (`r.URL.Path`)
+  - `status`: HTTP status code
+  - `duration_ms`: Execution duration in milliseconds
+  - `request_id`: Associated request correlation ID from context
+  - `remote`: Remote client address (`r.RemoteAddr`)
+
+### 4. Metrics (`Metrics`)
+
+- **Behavior**: Integrates with `observability.Metrics` to record standard Prometheus metrics for every HTTP request.
+- **Recorded Instruments**:
+  - `flaggo_http_requests_total`: Counter incremented per request, labeled by `method`, `path`, and status text (`http.StatusText(rw.status)`).
+  - `flaggo_http_request_duration_seconds`: Histogram observing request latency (`time.Since(start).Seconds()`), labeled by `method` and `path`.
+
+---
+
+## ResponseWriter Wrapper & Interface Support
+
+To capture HTTP status codes without modifying underlying Go standard library behavior prematurely, `Logging` and `Metrics` utilize an internal `responseWriter` struct:
+
+- **Status Tracking**: Intercepts `WriteHeader(code)` to record the status code (defaulting to `200 OK` if `WriteHeader` is never explicitly called).
+- **Optional Interfaces**: Implements `http.Hijacker` (delegating to `http.Hijacker` if supported by the underlying response writer, returning `http.ErrNotSupported` otherwise) and `http.Flusher` (delegating to `http.Flusher`) to ensure WebSocket or streaming endpoints function correctly through the middleware stack.
+
+---
+
+## Configuration & Integration
+
+- **Configuration**: The middleware functions require no dedicated configuration files. They take functional arguments such as `*slog.Logger` or `*observability.Metrics`.
+- **Usage**: Applied unconditionally during server bootstrapping in `internal/http/router.go` and `internal/web/server.go`.
+
+---
+
+## Representative Tests
+
+- Middleware behavior is exercised across HTTP router and server integration tests, such as `internal/web/server_test.go` (verifying health probes, proxying, and gateway response headers) and backend handler tests.
+- See also [Request Flow](../architecture/request-flow.md) and [Control Plane API](control-plane-api.md).
