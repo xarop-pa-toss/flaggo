@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:910770d814c1b0cb09dae07d754e1f4d31bcef5ca506e1a3bd2cd59672050077",
+  "pageVersion": "sha256:c9d65ff10e10d21acd39f866c53cc7f28262ce20bdaa07d930be8b44cf544ca2",
   "claims": [
     {
       "id": "claim_872b888b48304ff78c7df6a26585d450",
@@ -29,10 +29,48 @@
           "version": "repo-file-v1:sha256:272b1095fe275a56751e3d73d9ee696bb8cd2b6f9940939ea26cb955e04d35c3"
         }
       ]
+    },
+    {
+      "id": "claim_dde49a71dc574c12a0091cd1cc35a180",
+      "statement": "Flaggo services are packaged using a two-stage Docker build pattern with golang:1.27.2-alpine for static compilation and gcr.io/distroless/static-debian12:nonroot running as non-root UID 65532 for secure production runtimes.",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile.backend#L1-L16",
+          "version": "repo-lines-v1:sha256:cdb2cb5b9c4c247ec962d5ffe7b1def7c6a19cace5b94bddfcd0251793b25f13:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMDA2NjlmMDA1ZDViMjQ2ZGVhZTYxYzQ4ODIwY2Q5N2JjNjY1Njc3N2ViMzkzMDU0MjJjMzg5YTBhNTMyMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NjVlMDFhOTMyMjE5NjYwYjQzYTliMzkyOTI3ZTdkODkyNzg1OGJiYTc5MGMzMjE1Y2ZiNGQ2NTU1ZmQ0MTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Dockerfile.client#L1-L15",
+          "version": "repo-lines-v1:sha256:9f9721522c4f9b396dfefacd47ed602ec66898f13849d534b16078923a004ffc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMDA2NjlmMDA1ZDViMjQ2ZGVhZTYxYzQ4ODIwY2Q5N2JjNjY1Njc3N2ViMzkzMDU0MjJjMzg5YTBhNTMyMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NjVlMDFhOTMyMjE5NjYwYjQzYTliMzkyOTI3ZTdkODkyNzg1OGJiYTc5MGMzMjE1Y2ZiNGQ2NTU1ZmQ0MTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Dockerfile.web#L1-L16",
+          "version": "repo-lines-v1:sha256:5167719502aeb6ba529446684058304c668fc4f9a4ad3c497922c68406a4dd7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMDA2NjlmMDA1ZDViMjQ2ZGVhZTYxYzQ4ODIwY2Q5N2JjNjY1Njc3N2ViMzkzMDU0MjJjMzg5YTBhNTMyMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NjVlMDFhOTMyMjE5NjYwYjQzYTliMzkyOTI3ZTdkODkyNzg1OGJiYTc5MGMzMjE1Y2ZiNGQ2NTU1ZmQ0MTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ef4599b76aeb4288b6550df2c595f630",
+      "statement": "The root .dockerignore excludes version control, build outputs, secrets, IDE configurations, documentation, and container build manifests to keep build contexts small and protect layer caching.",
+      "evidence": [
+        {
+          "resource": "repo://.dockerignore#L1-L26",
+          "version": "repo-lines-v1:sha256:c239e43512fe8c47f0648f8f0d610cf6af2b136d7c531394757ef9158e065b66:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ODBhNjFmOTE3ZjU0ZjZlM2MzOTg5MWFkZWRlMTg3OTE5MTk4NDA4MmQ4YzA1NTI4ZWZlMGIzODAyM2ZjMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4Mjk0OWRjMzBiY2E3ODcyM2U3OGI4MDRlZWJjN2FmOTgwNDJlZDc0MzhhMDQ3YzYxN2E0NjZlZmQ3NDFmZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8591ada919344a6086d8697332c16bbc",
+      "statement": "Docker Compose orchestrates postgres, backend, frontend, and client services on a private network where only the frontend gateway publishes port 8080 to the host.",
+      "evidence": [
+        {
+          "resource": "repo://compose.yaml#L1-L48",
+          "version": "repo-lines-v1:sha256:272b1095fe275a56751e3d73d9ee696bb8cd2b6f9940939ea26cb955e04d35c3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNzNmY2NkYzk5ZWE4MzU5NjdjN2RlZTdlZmJlZDFmM2NhODcyNjBkOTI5MzE4NTBmZGQ2NmRhOGNiMTJmMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5ZjA0Yjc5ZTVjNThiNjlkNTc1NjM5ZDJjY2M0OGJhMGUyMzk4N2ZiM2Y1NTc1MWMzOGYwNzk4YmY0MDA4YjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2027-01-02T15:01:54.092Z"
   }
 }

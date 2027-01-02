@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b0db94aeb119304fb4635a18e845638804c2e052a2472d09c5276d4b31e1a65e",
+  "pageVersion": "sha256:ff4a1d7e00451b41c75b3643128c7684fed1b78fc0b50b47ddc13fb59ac2894d",
   "claims": [
     {
       "id": "claim_77dedcfcfd9049d8bfa63bad3520a976",
@@ -25,10 +25,64 @@
           "version": "repo-lines-v1:sha256:33866133b0c292059201ae086578f7583fdb5fb62ce199fd58dfc5428e6a4dbc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMWZiYTIxYzM0ODdiZTZjMmYzYmI4NTc1ZjRiMDVhMjFmZGQ1NWQ4YzkwMjIzMTViZWJmZmQxMWMwZWY3NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMWI0OWRjNzJmNjMyNjNkYzRmODFkZDIxZGYzZWRiZmU2NWU5NjVlN2FmMjhjNDM4OGFmMjc0NThlZTYwY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNzZlZTUzM2U1YjdkNDdjMWZiYjVmZjYyOTU5MjRhZGU2YjgzODE5MTE1NzE1Y2YwNzVlYTQ1N2NlMWMxN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzYTRlNTRmMzdlNzFmN2UyMDM3NmU3YjAxMjM1Y2NlYTk5MDUxZjA3YWFiZWQwNTE4MGU0ZTU4ODA3YTQ2MWUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_8c60afc2a7ff494887cc49b5979c6d7d",
+      "statement": "RequestID middleware checks for an incoming X-Request-ID header, generates a random 16-byte hex identifier if absent, injects it into the request context, and echoes it in the response header.",
+      "evidence": [
+        {
+          "resource": "repo://internal/http/middleware/middleware.go#L18-L34",
+          "version": "repo-lines-v1:sha256:d4806e87d9bc6236bd7a8a8c8d9671a37473a253d949f352e9190f80eba4ce45:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ZDAxNTY4ZDQzMjI5YzlhM2ExMDE2OWI1NGIyYWMyMmRmMThjYjhhZTVkMDcyNzM0MDk3YmRkZDA0MzI1NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYWNhOGM5ZmM1ZjRkMzQzN2U4MjExZWRlNTA3NjViN2MyNGY1MTQ2MTU4NTY0MGQyMmJkODU2M2UxNzBkNWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmMjQ5NzFjNDE4ZmYzZmEzYzc0NjhkYjI2ZGRiYzg4NjIwMmE1MGU3MGFlM2I2NTg2NDA4NWU5YzdlM2E1NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExZTY2OGM3YThlZDM0OTk3N2JjZDAzOGYwNjRmMGNhNTU3MzQ5MDM2YjJkZmM3MjI0ZGNmZmM2YTk1ZmFiMmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a72aec9516c444885b6ae832126c0e8",
+      "statement": "Logging middleware wraps the ResponseWriter to capture status codes, measures request duration, and emits a structured slog info log containing method, path, status, duration, request ID, and remote address.",
+      "evidence": [
+        {
+          "resource": "repo://internal/http/middleware/middleware.go#L45-L61",
+          "version": "repo-lines-v1:sha256:ba166698a8ef6bcf36802c7feec840f64762adf427bce7816fd2b53310be7503:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiNzFiYTM3NjUyZDVhZjE5Yzg5ZmVkZGEzMjllZGY4MTQyNDY3YWY4MDdjNDVkZWFiMjYzNjQyNGIwZDNiYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMjQyZjM4YTU4ZDU2YWQ4NTlhODk5MmMxNDgzY2NhODlkM2Q5Mjk4YzU4ZjA4ZGY2NDc5MDJhMDU2YmVkOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3ODllZDI3MGVkYmQwNDc1ZTI2ZTQ4NTZlZmZmODRlMGIxYjdhNjQ1MmJmMGZiY2Q4ZGM1OWQwZDA3MDgzYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwYmQzYTJkNjllNjk5M2EzMjZmYTc0YTIwOGRjZmE2ODY0NzNmOTRkOTQ3MDdkYzhjODY2MWQzMzAyZmMwZGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aedb6620e2784cdf9d19d36532a6549b",
+      "statement": "Recovery middleware catches panics in downstream handlers via deferred recover, logs the error with request ID and path, and returns a 500 Internal Server Error response.",
+      "evidence": [
+        {
+          "resource": "repo://internal/http/middleware/middleware.go#L64-L80",
+          "version": "repo-lines-v1:sha256:578b0388fad47c792d8502e6543164e1eacff19f166c10c144f235c218f41891:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmYWJiZWIyMWJjZGI0NjYwM2VlOGY4M2ExODY4NTlhOGJhZGQ2MGJkNzM0YjExNzVkN2FjMTRiYzc0OTQ3ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlZjk5YjA2ODFmNWIyMjVlNjUwYjEyMjM2MWE2YjQxMWQxZjMwZWI1ODY5NTk0OGFkNjEyNTVkZWUxMWVlNWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjODM4Mjk5YjUzMzEzNTlkOTNhZmU4OGY1NDgwYWU4MzU5NDVmZGQ2NTBlNjA3ZGI4OTJkODEyMmY5ZGU2MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3MTEyYjU5NzMxYjQ4MWJhZmE2ZGEyYWEzN2FkOTcxNjI0MjQwZGIzODJjOTdjNjEwYmZlYzY1YzFkOTU4NDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4860311a2a4f411b9567efe5879eed84",
+      "statement": "Metrics middleware records Prometheus counters (flaggo_http_requests_total) and duration histograms (flaggo_http_request_duration_seconds) labeled by method, path, and status.",
+      "evidence": [
+        {
+          "resource": "repo://internal/http/middleware/middleware.go#L83-L95",
+          "version": "repo-lines-v1:sha256:308f1e8478ac71726b13a42c48d589f2350111605ca3fca7c48fe13260b4b148:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiNzFiYTM3NjUyZDVhZjE5Yzg5ZmVkZGEzMjllZGY4MTQyNDY3YWY4MDdjNDVkZWFiMjYzNjQyNGIwZDNiYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlZDY2ZWJjYzQwNDRmNmYwNzMzN2QxMDQ3ZmJkZWEzZDRkY2E4ZjVlYzcwOWE5OWVjMTY1ZTA4MjQ4NTU1NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwYjdhMjg2MWU1MTk5ODUwNzQwODc3M2JjYWYxNDY3MTY3NjljMmIzNzI2ZThiYzFjMThiZGIyN2U3MTFhOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiMzdlZmM5ZmRhMzFkNDFkYjgxODBmNjNmNjM2MmE4ZGRhNjE2OWJhODU0NTc4MjQ3MWUwODE4OWYyYjk0N2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ccf4aff4d3f9494688f653c416a39702",
+      "statement": "Both backend and frontend servers apply middleware in outermost-to-innermost order: RequestID -> Recovery -> Logging -> Metrics -> Mux.",
+      "evidence": [
+        {
+          "resource": "repo://internal/http/router.go#L29-L33",
+          "version": "repo-lines-v1:sha256:87523893efbd9862264625670632bff7741865c8f89ca4edafc1d95453e113f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA4ZTc4MmRkZWU3NmNlZWY1NDM2NjExZjhlY2RmMDdhYzg3ZWFkZDg1YmVmYzEwNzcyOWUwNThiZDQ1MTY2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE3NGNhMTVmYzhmMmMwMGI0YzM1MDcxMjJiNzRkZjcwMDNkZDQyODZiNTgwMjdhNGRhZDUyZjQ0NGYxOGY5MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTgyMjNiNmI4N2NkZDJiZWQyY2E1ZTgyODhiY2ZjNmEzZmE4ZGUyYzMwNThhMjQ1ZjA1ZDFkZGNmMTczOTliYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmJiMzQ0NDhmYjk4YjgwYzQ0NTI2ODZjZDY4MDQyYmJkODM4ZjAxMmRhYThhM2VjNDZlMDY1MDM0NDllYTVkMiJ9"
+        },
+        {
+          "resource": "repo://internal/web/server.go#L81-L85",
+          "version": "repo-lines-v1:sha256:87523893efbd9862264625670632bff7741865c8f89ca4edafc1d95453e113f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA4ZTc4MmRkZWU3NmNlZWY1NDM2NjExZjhlY2RmMDdhYzg3ZWFkZDg1YmVmYzEwNzcyOWUwNThiZDQ1MTY2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE3NGNhMTVmYzhmMmMwMGI0YzM1MDcxMjJiNzRkZjcwMDNkZDQyODZiNTgwMjdhNGRhZDUyZjQ0NGYxOGY5MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzFmNmIzY2NmN2Q3OTBlYjI2ODM0MWVhYzM4YmJiMjM3OTNmMmFkOTJjYzNkZDgyZDNhYTMyMDdiNDZhOWMyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjIxMmY1MDhmOTJmMjY2MzAzZmEzMThkMDczZTc2YjYyOTIzMzAyYzEyN2Q3OTZjY2IwYzMxNTMzODQ2YWM2ZiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2027-01-02T15:01:54.092Z"
   }
 }

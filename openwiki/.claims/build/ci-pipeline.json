@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:879ab0beda28251b3a44c83f4ee7ef8662d6c86548d81f1dfe0b9913476456d1",
+  "pageVersion": "sha256:28a618f3b5629353416c971fc3028892c570f071d8e00f4ca779c665a661d327",
   "claims": [
     {
       "id": "claim_a438c9722b654c27b0712d32b25b6131",
-      "statement": "CI runs go vet, go test, and go build for all three binaries on push and pull request to main.",
+      "statement": "CI runs go vet, go test, and go build for all three binaries on push and pull request to main, ignoring documentation changes.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:1da07f6555fc3859d15a34b43b000b8cd41f5b1b0e0dc0386b2c57e4c076eedc"
+          "version": "repo-file-v1:sha256:9c7b5f5ec55c83ef490b2c6c9e570ae060d3f0c61885006637f96dfb37c4e33b"
         }
       ]
     },
@@ -18,13 +18,27 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:1da07f6555fc3859d15a34b43b000b8cd41f5b1b0e0dc0386b2c57e4c076eedc"
+          "version": "repo-file-v1:sha256:9c7b5f5ec55c83ef490b2c6c9e570ae060d3f0c61885006637f96dfb37c4e33b"
+        }
+      ]
+    },
+    {
+      "id": "claim_5ff0e27903e14e12ba02b77a7fb446d7",
+      "statement": "Documentation deployment workflow builds the MkDocs site strictly with mkdocs-material and deploys to GitHub Pages on pushes to main affecting documentation files.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/docs-deploy.yml",
+          "version": "repo-file-v1:sha256:f37c1a7ab62b29249b1ab0745d456f2a30f5352c7b6c01e40e9a5df67180f495"
+        },
+        {
+          "resource": "repo://requirements.txt",
+          "version": "repo-file-v1:sha256:aaa330b42423b5a58e9fabad26dd8bb280c4df81405dcc31979649183ff5a655"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-09T18:31:04.450Z"
+    "at": "2027-01-02T15:01:54.092Z"
   }
 }

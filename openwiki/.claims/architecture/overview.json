@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4ac1926822845527c272bbc12d4f6292e35022a2800f0656ced07f73f9402bb9",
+  "pageVersion": "sha256:7e9c2dfae526a6bdde8561104994518d2374208089c7fcf7bf56172795cc193d",
   "claims": [
     {
       "id": "claim_b499304b26744a71bc63509b21614ad0",
@@ -11,14 +11,14 @@
           "version": "repo-file-v1:sha256:a5277cf33556ae6fb5799ae4cda01475a12f64438d40257c1f2ba41df1f0c678"
         },
         {
-          "resource": "repo://go.mod",
-          "version": "repo-file-v1:sha256:e1bd72bcb28e4dbedae8d055926a556fd2d3338fa9bc90348d8cbf0cb9f79072"
+          "resource": "repo://go.mod#L1-L3",
+          "version": "repo-lines-v1:sha256:c6ffaef454663d97a5c8637ad43871f7760526798d2cac4707f233b2b553138c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJlODgyNDE4MGY1NzAwMzIyNzc1MzdkN2U5ZGVkOGE0ZThlYWQwYTVmNjcwZDVlZGMwYWYwYWIwZjk4NzA4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGYyMmExY2I2MTVlMzMxZGUzYzlkNTNjZjI5ZjExZTU3ZWVjMDYzMmMwM2NmYzViYWMzMmYwZTM3NDQwMjFiOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2E2MzQ3ZTM4MDc0MjY0OWFjODNlNjVhMTE3ODkxNWZjODBjMTgwNWU4NTIwZTEzZDg5MDU4MjM1ZWJiOWM2YyJ9"
         }
       ]
     },
     {
       "id": "claim_8f738877790e4a9ba3982b7b9d722e78",
-      "statement": "The control plane backend exposes feature flag CRUD, rollouts, and kill switches while supporting pluggable Postgres or in-memory persistence.",
+      "statement": "The control plane backend exposes feature flag CRUD, rollouts, and kill switches while supporting pluggable Postgres or in-memory persistence and observability endpoints.",
       "evidence": [
         {
           "resource": "repo://README.md",
@@ -27,6 +27,10 @@
         {
           "resource": "repo://cmd/flaggo/main.go",
           "version": "repo-file-v1:sha256:82748cf388941153b070cdd3b82a3a982076714356b5b06e4c70ef0fbe689609"
+        },
+        {
+          "resource": "repo://internal/http/router.go",
+          "version": "repo-file-v1:sha256:a891b48434624cae2be47627d5525251577cfe64a07d6a114358a9ec5aa42b3a"
         }
       ]
     },
@@ -41,6 +45,10 @@
         {
           "resource": "repo://cmd/flaggo-web/main.go",
           "version": "repo-file-v1:sha256:12f987c1e51b77c09557b92c4e17254103567cb08c308e9cd82c54a381fb4381"
+        },
+        {
+          "resource": "repo://internal/web/server.go",
+          "version": "repo-file-v1:sha256:13b0c1dbde1196983d342f42f54cdaad51eea539dd79f564478dc3015e7f9161"
         }
       ]
     },
@@ -55,12 +63,16 @@
         {
           "resource": "repo://examples/client/main.go",
           "version": "repo-file-v1:sha256:b5a4978eebdb034d2f05c25421d0626ce9a7d75be7fa5c385191c65d94168b94"
+        },
+        {
+          "resource": "repo://internal/eval/eval.go",
+          "version": "repo-file-v1:sha256:f5c7ce1720ca4a6accfa26f460973a4adb3c39950182e878df178a07ae3f871d"
         }
       ]
     },
     {
       "id": "claim_661e238d548043aaaf07b9870db76d1d",
-      "statement": "Services run on shared or isolated runtime environments where storage can operate in persistent or degraded in-memory modes.",
+      "statement": "Services run on shared or isolated runtime environments where storage can operate in persistent or degraded in-memory modes with health probe monitoring.",
       "evidence": [
         {
           "resource": "repo://README.md",
@@ -69,12 +81,20 @@
         {
           "resource": "repo://cmd/flaggo/main.go",
           "version": "repo-file-v1:sha256:82748cf388941153b070cdd3b82a3a982076714356b5b06e4c70ef0fbe689609"
+        },
+        {
+          "resource": "repo://internal/http/health.go",
+          "version": "repo-file-v1:sha256:967f035337a9fce18ec807ce4d4194bf4058545cd85f98d39f492e3d2c93fac3"
+        },
+        {
+          "resource": "repo://internal/store/store.go",
+          "version": "repo-file-v1:sha256:4f1d96cc7c26e3db235bc94ccb19ec3ba790405b48c6a2dbc5cebabc4a728685"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-13T15:53:50.497Z"
+    "at": "2027-01-02T15:01:54.092Z"
   }
 }
